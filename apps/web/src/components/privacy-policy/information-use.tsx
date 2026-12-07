@@ -1,3 +1,5 @@
+import { analyticsEnabled } from "@/lib/analytics";
+
 import { PolicySection } from "./policy-section";
 
 export function InformationUse() {
@@ -22,6 +24,12 @@ export function InformationUse() {
 				</li>
 				<li>Answer technical questions and support you after handover.</li>
 			</ul>
+			{analyticsEnabled ? (
+				<p>
+					We use website analytics to understand which pages visitors use and to
+					improve the site.
+				</p>
+			) : null}
 		</PolicySection>
 	);
 }

@@ -6,9 +6,25 @@ import {
 	useLocation,
 } from "@tanstack/react-router";
 
+import { analyticsEnabled } from "@/lib/analytics";
 import { siteName } from "@/lib/seo";
 import { errorRenderPath } from "@/lib/site-urls";
 import appCss from "../index.css?url";
+
+function googleTagManager() {
+	return {
+		children: `if (["fkfurnitureinterior.com", "www.fkfurnitureinterior.com"].includes(location.hostname) && !document.getElementById("fk-google-tag-manager")) {
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag("js", new Date());
+	var script = document.createElement("script");
+	script.id = "fk-google-tag-manager";
+	script.async = true;
+	script.src = "https://www.googletagmanager.com/gtm.js?id=GTM-NRK5BSG2";
+	document.head.appendChild(script);
+}`,
+	};
+}
 
 export const Route = createRootRoute({
 	head: () => ({
@@ -50,6 +66,7 @@ export const Route = createRootRoute({
 				href: appCss,
 			},
 		],
+		...(analyticsEnabled ? { scripts: [googleTagManager()] } : {}),
 	}),
 
 	component: RootDocument,

@@ -32,6 +32,8 @@ jobs:
 
       - name: Build and zip static files
         run: bash scripts/deploy-milesweb.sh package
+        env:
+          VITE_GTM_ENABLED: ${{ vars.VITE_GTM_ENABLED }}
 
       - name: Publish to MilesWeb over SSH
         run: bash scripts/deploy-milesweb.sh deploy

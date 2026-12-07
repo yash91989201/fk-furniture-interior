@@ -98,3 +98,11 @@ curl -sSI https://<preview-domain>/brand/logo-full.webp
 Expected results: `Content-Encoding: gzip` and `Vary: Accept-Encoding` on compressed files; `Cache-Control: public, max-age=31536000, immutable` for `/assets/`; `Cache-Control: public, max-age=0, must-revalidate` for HTML; `Cache-Control: public, max-age=604800, must-revalidate` for public images and fonts. A missing path must return HTTP 404.
 
 [cPanel domain documentation](https://docs.cpanel.net/cpanel/domains/domains/)
+
+## Enable production analytics
+
+Ask the client to confirm the published GTM container, GA4 web stream, and consent settings. Have them review the analytics disclosures against the tags they intend to run. Confirm that tags exclude enquiry details and that one mechanism handles page views during client-side navigation.
+
+Set the GitHub Actions repository variable `VITE_GTM_ENABLED` to `true` after approval, then run the production workflow on `main`. The build includes the GTM loader and analytics disclosures together. The loader runs only on the production hostname and its `www` alias. The staging workflow has no activation variable.
+
+Verify the first page view and client-side navigation in Tag Assistant and GA4 DebugView. To disable analytics, clear the variable or set it to `false` and redeploy.

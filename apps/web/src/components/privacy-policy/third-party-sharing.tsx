@@ -1,3 +1,5 @@
+import { analyticsEnabled } from "@/lib/analytics";
+
 import { PolicyReview, PolicySection } from "./policy-section";
 
 export function ThirdPartySharing() {
@@ -20,6 +22,12 @@ export function ThirdPartySharing() {
 					Indian law, a court order or a lawful request from an authority
 					requires it.
 				</li>
+				{analyticsEnabled ? (
+					<li>
+						<strong>Google</strong> processes website usage data through Google
+						Analytics for measurement.
+					</li>
+				) : null}
 			</ul>
 			<PolicyReview>
 				List every processor that touches enquiry data — for example hosting,

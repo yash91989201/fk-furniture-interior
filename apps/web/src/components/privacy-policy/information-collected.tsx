@@ -1,3 +1,5 @@
+import { analyticsEnabled } from "@/lib/analytics";
+
 import { PolicyReview, PolicySection } from "./policy-section";
 
 export function InformationCollected() {
@@ -24,9 +26,10 @@ export function InformationCollected() {
 				upload.
 			</p>
 			<p>
-				<strong>Technical and usage data.</strong> This website runs no
-				analytics and sets no cookies for measurement, so a visit adds nothing
-				beyond what the hosting provider may log at the server.
+				<strong>Technical and usage data.</strong>{" "}
+				{analyticsEnabled
+					? "We use Google Analytics to measure visits and navigation on our production website. It can collect the pages you view, how you arrived, and browser or device information. Our hosting provider may also keep server logs."
+					: "This website runs no analytics. Our hosting provider may keep server logs."}
 			</p>
 			<PolicyReview>
 				Enquiry forms on every page prepare a draft in the visitor's mail app
