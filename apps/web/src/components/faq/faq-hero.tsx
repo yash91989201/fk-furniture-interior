@@ -9,7 +9,8 @@ export function FaqHero() {
 					className="max-w-[18ch] text-balance font-medium text-[clamp(2.5rem,1.5rem+3.6vw,4.5rem)] leading-[1.02] tracking-[-0.03em] [@media(max-height:34rem)]:text-[clamp(1.875rem,1rem+2.4vw,2.5rem)]"
 					id="faq-hero-title"
 				>
-					Answers before <em className="italic">the first drawing.</em>
+					Frequently Asked Questions About{" "}
+					<em className="italic">Furniture &amp; Interior Solutions</em>
 				</h1>
 				<div className="max-w-[46ch]">
 					<p className="m-0 text-pretty text-[clamp(1rem,0.95rem+0.22vw,1.125rem)] text-muted-foreground leading-[1.65]">

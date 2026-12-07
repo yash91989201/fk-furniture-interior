@@ -10,9 +10,9 @@ export const Route = createFileRoute("/blog")({
 	component: BlogComponent,
 	head: () =>
 		pageHead({
-			title: "Blog",
+			title: "Furniture & Interior Design Blog | FK Furniture Delhi NCR",
 			description:
-				"Visit the FK Furniture & Interior blog for articles from the team.",
+				"Visit the FK Furniture & Interior blog for upcoming articles on furniture manufacturing and interior design.",
 			path: "/blog/",
 		}),
 });

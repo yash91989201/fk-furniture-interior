@@ -12,9 +12,10 @@ export function ContactHero() {
 				className="m-0 max-w-[24ch] text-balance text-[clamp(2.5rem,1.1rem+4.6vw,5rem)] leading-[0.98] tracking-[-0.03em]"
 				id="contact-hero-title"
 			>
-				Let’s talk about <em className="italic">
-					the space you have in mind.
-				</em>{" "}
+				Contact FK Furniture &amp; Interior for{" "}
+				<em className="italic">
+					Furniture &amp; Interior Solutions in Delhi NCR
+				</em>
 			</h1>
 			<div className="flex flex-wrap items-baseline gap-[0.5rem_clamp(1rem,2.5vw,2rem)] text-[1rem] leading-[1.5] max-sm:flex-col max-sm:items-start max-sm:gap-[0.4rem] [&>*+*]:border-border [&>*+*]:border-l [&>*+*]:pl-[clamp(1rem,2.5vw,2rem)] max-sm:[&>*+*]:border-l-0 max-sm:[&>*+*]:pl-0">
 				<a

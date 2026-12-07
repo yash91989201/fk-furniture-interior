@@ -20,9 +20,9 @@ export const Route = createFileRoute("/gallery")({
 	component: GalleryComponent,
 	head: () =>
 		pageHead({
-			title: "Hospitality Interiors Gallery",
+			title: "Furniture & Interior Design Gallery | FK Furniture",
 			description:
-				"See the lobby, guest room, reception lounge and dining room at Resort De Coracao in Tapovan, Rishikesh.",
+				"See bespoke furniture and interiors by FK Furniture & Interior at Resort De Coracao in Tapovan, Rishikesh.",
 			path: "/gallery/",
 			image: projectImages.lounge,
 		}),

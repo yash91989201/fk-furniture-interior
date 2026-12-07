@@ -23,9 +23,9 @@ export const Route = createFileRoute("/terms-and-conditions")({
 	component: TermsAndConditionsComponent,
 	head: () =>
 		pageHead({
-			title: "Terms & Conditions",
+			title: "Terms & Conditions | FK Furniture & Interior",
 			description:
-				"Draft terms for custom furniture and interior work, covering quotations, mock-ups, payment, delivery, installation and warranty.",
+				"Review the terms and conditions governing website usage, services, enquiries and other applicable policies of FK Furniture & Interior.",
 			path: draftLegalPaths.terms,
 			noindex: true,
 		}),

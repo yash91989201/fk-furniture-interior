@@ -33,7 +33,7 @@ export const Route = createFileRoute("/projects/$slug")({
 		const { project } = loaderData;
 		return {
 			...pageHead({
-				title: project.name,
+				title: `${project.name} | ${siteName}`,
 				description: project.intro,
 				path: `/projects/${project.slug}/`,
 				image: project.image,

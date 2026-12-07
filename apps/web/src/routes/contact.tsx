@@ -12,9 +12,9 @@ export const Route = createFileRoute("/contact")({
 	component: ContactComponent,
 	head: () =>
 		pageHead({
-			title: "Contact Our Gurugram & Goa Offices",
+			title: "Contact FK Furniture & Interior | Delhi NCR",
 			description:
-				"Discuss a furniture or interiors project with our Gurugram or Goa office. Send your brief, drawings or bill of quantities.",
+				"Contact FK Furniture & Interior for custom furniture manufacturing, interior design and turnkey projects in Delhi NCR. Discuss your requirements and get in touch.",
 			path: "/contact/",
 		}),
 });

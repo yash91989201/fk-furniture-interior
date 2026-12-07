@@ -14,7 +14,10 @@ export function AboutHero() {
 					className="max-w-[15ch] text-balance font-medium text-[length:var(--hero-display)] leading-[1.04] tracking-[-0.02em] [animation:home-rise_0.9s_var(--home-ease)_backwards] max-lg:max-w-[18ch] motion-reduce:[animation:none] [&_em]:font-normal"
 					id="about-hero-title"
 				>
-					A family craft, <em className="italic">built to last.</em>
+					About FK Furniture &amp; Interior{" "}
+					<em className="italic">
+						– Furniture &amp; Interior Experts in Delhi NCR
+					</em>
 				</h1>
 				<p className="m-0 max-w-[42ch] text-pretty text-[length:var(--hero-body)] text-muted-foreground leading-[1.55] tracking-[0.005em] [animation:about-hero-lift_0.9s_var(--home-ease)_90ms_backwards] motion-reduce:[animation:none]">
 					FK Furniture &amp; Interior designs, manufactures and installs bespoke

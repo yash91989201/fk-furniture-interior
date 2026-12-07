@@ -19,9 +19,9 @@ export const Route = createFileRoute("/faq")({
 	component: FaqComponent,
 	head: () =>
 		pageHead({
-			title: "Furniture & Interiors FAQ",
+			title: "Furniture & Interior Design FAQs | FK Furniture Delhi NCR",
 			description:
-				"Find answers about furniture orders, drawings, materials, mock-ups, finishes, lead times, delivery and the manufacturing warranty.",
+				"Find answers to frequently asked questions about custom furniture manufacturing, interior design, project execution and furniture solutions by FK Furniture & Interior.",
 			path: "/faq/",
 		}),
 });

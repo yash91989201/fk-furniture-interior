@@ -14,15 +14,18 @@ export function ServicesHero() {
 					className="m-0 max-w-[15ch] text-balance font-medium text-[clamp(2.5rem,1.5rem+3.6vw,4.75rem)] leading-[1.02] tracking-[-0.03em]"
 					id="services-hero-title"
 				>
-					Made to your drawings.{" "}
-					<em className="italic">Built in our own factory.</em>
+					Custom Furniture Manufacturing{" "}
+					<em className="italic">
+						&amp; Interior Design Services in Delhi NCR
+					</em>
 				</h1>
 				<div className="max-w-[44ch]">
 					<p className="m-0 text-pretty text-[clamp(1rem,0.95rem+0.22vw,1.125rem)] text-muted-foreground leading-[1.65]">
-						FK Furniture &amp; Interior makes custom furniture, architectural
-						woodwork and fitted interiors for hospitality, residential and
-						workplace projects. Work is made in our 4,500 sq ft factory and
-						installed across India.
+						FK Furniture &amp; Interior is a custom furniture manufacturer and
+						interior design studio for hospitality, residential and commercial
+						projects. Hotel, resort and commercial furniture, architectural
+						woodwork and turnkey interior solutions are made in our 4,500 sq ft
+						factory and installed across India.
 					</p>
 					<div className="mt-[1.5rem] flex flex-wrap items-center gap-x-5 gap-y-3">
 						<Link

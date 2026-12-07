@@ -43,8 +43,8 @@ export function GalleryHero() {
 						className="m-0 mt-[clamp(1rem,2vw,1.5rem)] max-w-[13ch] text-balance font-heading font-medium text-[clamp(2.75rem,1.6rem+5vw,5.75rem)] leading-[0.98] tracking-[-0.035em] [animation:home-rise_0.9s_var(--home-ease)_backwards] motion-reduce:[animation:none]"
 						id="gallery-title"
 					>
-						Resort De Coracao,{" "}
-						<em className="font-normal italic">Tapovan, Rishikesh.</em>
+						Furniture &amp; Interior{" "}
+						<em className="font-normal italic">Design Gallery</em>
 					</h1>
 					<p className={`${galleryLead} mt-[clamp(1.5rem,3vw,2.25rem)]`}>
 						Lobby, guest room, reception lounge and dining room from our resort

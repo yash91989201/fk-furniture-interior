@@ -19,9 +19,9 @@ export const Route = createFileRoute("/privacy-policy")({
 	component: PrivacyPolicyComponent,
 	head: () =>
 		pageHead({
-			title: "Privacy Policy",
+			title: "Privacy Policy | FK Furniture & Interior",
 			description:
-				"Draft privacy policy for furniture and interior project enquiries, including how FK handles and shares the contact details you provide.",
+				"Read the privacy policy of FK Furniture & Interior to understand how information is collected, used, protected and managed when you visit our website.",
 			path: draftLegalPaths.privacy,
 			noindex: true,
 		}),

@@ -18,8 +18,7 @@ export function ProjectsHero() {
 						className="m-0 mt-[0.9rem] max-w-[14ch] text-balance font-medium text-[clamp(2.5rem,1.5rem+3.6vw,4.75rem)] leading-[1.02] tracking-[-0.03em]"
 						id="projects-title"
 					>
-						Furniture and interiors,{" "}
-						<em className="italic">made for the room.</em>
+						Furniture &amp; Interior <em className="italic">Projects</em>
 					</h1>
 					<p
 						className={`${projectsLead} mt-[clamp(1.5rem,3vw,2.25rem)] max-w-[26ch]`}

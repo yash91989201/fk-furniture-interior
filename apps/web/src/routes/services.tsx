@@ -15,9 +15,9 @@ export const Route = createFileRoute("/services")({
 	component: ServicesComponent,
 	head: () =>
 		pageHead({
-			title: "Custom Furniture & Fit-Out Services",
+			title: "Furniture Manufacturing & Interior Design Services Delhi NCR",
 			description:
-				"Custom furniture, architectural woodwork, modular storage and contract manufacturing for hospitality, residential and workplace projects.",
+				"Explore furniture manufacturing, custom furniture design, interior solutions and turnkey execution services by FK Furniture & Interior across Delhi NCR.",
 			path: "/services/",
 		}),
 });

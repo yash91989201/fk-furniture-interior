@@ -43,15 +43,16 @@ export function Hero() {
 			</div>
 			<div className="home-hero-card">
 				<h1 id="fk-hero-title">
-					<span>Bespoke interiors,</span>
+					<span>Premium Furniture Manufacturing</span>{" "}
 					<em>
-						<span>made in our own factory.</span>
+						<span>&amp; Interior Design Solutions in Delhi NCR</span>
 					</em>
 				</h1>
 				<p className="home-hero-lede">
-					Furniture, interior fit-outs and turnkey execution for hotels,
-					resorts, homes and workplaces. Manufactured in our own factory,
-					installed across India.
+					FK Furniture &amp; Interior is a furniture manufacturer in Delhi NCR,
+					offering custom furniture, interior design and turnkey interior
+					solutions for hotels, resorts, homes and commercial spaces. Made in
+					our own factory and installed across India.
 				</p>
 				<div className="home-hero-actions">
 					<a className={buttonVariants()} href="#fk-projects">

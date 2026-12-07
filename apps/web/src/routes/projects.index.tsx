@@ -13,9 +13,9 @@ export const Route = createFileRoute("/projects/")({
 	component: ProjectsComponent,
 	head: () =>
 		pageHead({
-			title: "Furniture & Interiors Projects",
+			title: "Furniture & Interior Projects | FK Furniture",
 			description:
-				"Explore the Resort De Coracao hospitality interiors project in Rishikesh, from lobby and guest room furniture to dining and finishes.",
+				"Explore FK Furniture & Interior’s work at Resort De Coracao in Rishikesh, including the lobby, guest rooms, dining spaces and custom furniture.",
 			path: "/projects/",
 		}),
 });

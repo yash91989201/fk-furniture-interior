@@ -33,14 +33,27 @@ export const Route = createFileRoute("/")({
 	component: HomeComponent,
 	head: () => {
 		const head = pageHead({
-			title: "Custom Furniture & Interiors",
+			title:
+				"Furniture Manufacturer & Interior Designer Delhi NCR | FK Furniture",
 			description:
-				"Bespoke furniture, architectural woodwork and interiors for hotels, resorts, homes and workplaces, made in our own factory.",
+				"FK Furniture & Interior offers premium custom furniture manufacturing, interior design and turnkey solutions for residential, commercial and hospitality spaces across Delhi NCR.",
+			openGraph: {
+				description:
+					"FK Furniture & Interior is a trusted furniture manufacturer and interior solutions provider in Delhi NCR, offering customised furniture manufacturing, premium furniture designs and turnkey interior solutions for residential, commercial and hospitality spaces. We specialise in creating functional, elegant and thoughtfully designed furniture that combines craftsmanship, quality and contemporary aesthetics. From bespoke furniture for homes and offices to hotel furniture, resort interiors and commercial furnishing solutions, our approach focuses on meeting unique project requirements with precision and attention to detail. As a furniture manufacturer serving Delhi, Gurgaon, Noida, Faridabad and Ghaziabad, we help businesses and homeowners transform their spaces through customised furniture and interior design solutions. Whether you are planning a new interior project, renovating an existing property or looking for tailored furniture solutions, FK Furniture & Interior brings design, functionality and style together to create inspiring spaces. Explore our furniture manufacturing, interior design and turnkey solutions across Delhi NCR.",
+				title: "Furniture Manufacturer in Delhi NCR",
+			},
 			path: "/",
 		});
 		return {
 			...head,
 			links: [...head.links, { rel: "stylesheet", href: homeCss }],
+			meta: [
+				...head.meta,
+				{
+					name: "google-site-verification",
+					content: "oE2B4nF7yOK3pSp4pB2_1ckLO77BEOOpKOPUEYDj7P4",
+				},
+			],
 			scripts: [
 				jsonLd({
 					"@type": "Organization",

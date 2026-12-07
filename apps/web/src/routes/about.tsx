@@ -15,9 +15,9 @@ export const Route = createFileRoute("/about")({
 	component: AboutComponent,
 	head: () =>
 		pageHead({
-			title: "About Our Furniture Workshop",
+			title: "About FK Furniture & Interior | Delhi NCR",
 			description:
-				"Explore FK’s family craft roots in Gurugram, its furniture workshop and the people behind its furniture and interior projects.",
+				"Learn about FK Furniture & Interior, your partner for bespoke furniture manufacturing, interior design and premium turnkey interior solutions across Delhi NCR.",
 			path: "/about/",
 		}),
 });
