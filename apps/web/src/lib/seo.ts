@@ -11,7 +11,7 @@ interface PageHeadOptions {
 	description: string;
 	image?: { alt: string; src: string };
 	noindex?: boolean;
-	openGraph?: { description: string; title: string };
+	openGraph?: { description?: string; title?: string; type?: "article" };
 	path: string;
 	title: string;
 }
@@ -35,7 +35,7 @@ export function pageHead({
 			{ title },
 			{ name: "description", content: description },
 			...(noindex ? [{ name: "robots", content: "noindex" }] : []),
-			{ property: "og:type", content: "website" },
+			{ property: "og:type", content: openGraph?.type ?? "website" },
 			{ property: "og:site_name", content: siteName },
 			{ property: "og:title", content: shareTitle },
 			{ property: "og:description", content: shareDescription },

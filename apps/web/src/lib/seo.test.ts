@@ -35,6 +35,7 @@ describe("pageHead", () => {
 		});
 
 		expect(titleOf(head.meta)).toBe("Page title | Brand");
+		expect(metaContent(head.meta, "og:type")).toBe("website");
 		expect(metaContent(head.meta, "og:title")).toBe("Page title | Brand");
 		expect(metaContent(head.meta, "og:description")).toBe("Page description");
 	});
@@ -54,6 +55,21 @@ describe("pageHead", () => {
 		expect(metaContent(head.meta, "description")).toBe("Search description");
 		expect(metaContent(head.meta, "og:title")).toBe("Share title");
 		expect(metaContent(head.meta, "og:description")).toBe("Share description");
+	});
+
+	it("sets article share type without changing the default share copy", () => {
+		const head = pageHead({
+			description: "Article description",
+			openGraph: { type: "article" },
+			path: "/blog/article/",
+			title: "Article title",
+		});
+
+		expect(metaContent(head.meta, "og:type")).toBe("article");
+		expect(metaContent(head.meta, "og:title")).toBe("Article title");
+		expect(metaContent(head.meta, "og:description")).toBe(
+			"Article description"
+		);
 	});
 
 	it("keeps canonical and noindex metadata", () => {
