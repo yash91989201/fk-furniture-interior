@@ -1,3 +1,18 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "sfmono-regular",
+        "files": [
+          "apps/web/src/styles/site.css"
+        ],
+        "createdAt": "2026-12-08T06:47:12.268Z",
+        "reason": "Agent: SFMono-Regular is an existing system monospace fallback used only for the decorative, aria-hidden footer blueprint coordinates."
+      }
+    ]
+  }
 }
