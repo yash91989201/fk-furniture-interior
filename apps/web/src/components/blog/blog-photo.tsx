@@ -11,28 +11,19 @@ export interface BlogImage {
 
 interface BlogPhotoProps {
 	caption?: ReactNode;
-	cover?: boolean;
 	image: BlogImage;
 }
 
-export function BlogPhoto({
-	cover = false,
-	image,
-	caption = image.caption,
-}: BlogPhotoProps) {
+export function BlogPhoto({ image, caption = image.caption }: BlogPhotoProps) {
 	return (
-		<figure className="m-0 min-w-0">
+		<figure className="mx-auto max-w-7xl">
 			<img
 				alt={image.alt}
-				className={`block h-auto w-full bg-muted object-cover ${cover ? "aspect-video" : "aspect-3/2"}`}
+				className="block aspect-video h-auto w-full bg-muted object-cover md:aspect-2/1"
 				decoding="async"
 				fetchPriority="high"
 				height={image.height}
-				sizes={
-					cover
-						? "(min-width: 90rem) 80rem, 92vw"
-						: "(min-width: 55rem) 49vw, 92vw"
-				}
+				sizes="(min-width: 90rem) 80rem, 90vw"
 				src={image.src}
 				srcSet={image.srcSet}
 				width={image.width}

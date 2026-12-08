@@ -2,7 +2,9 @@ import { buttonVariants } from "@fk-furniture-interior/ui/components/button";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { useMemo } from "react";
 
+import { useActiveSection } from "@/hooks/use-active-section";
 import { siteName } from "@/lib/seo";
 
 import { type BlogImage, BlogPhoto } from "./blog-photo";
@@ -34,26 +36,28 @@ export function BlogArticle({ imageCaption, post }: BlogArticleProps) {
 	return (
 		<article aria-labelledby="article-title">
 			<header
-				className={`pt-[calc(var(--home-nav-compact)+clamp(1rem,3vw,2rem))] pb-[clamp(1.75rem,4vw,3.5rem)] ${blogGutter}`}
+				className={`pt-[calc(var(--home-nav-compact)+clamp(0.75rem,2.5vw,2rem))] pb-[clamp(1.5rem,3vw,2.75rem)] ${blogGutter}`}
 			>
-				<Link className={blogActionLink} to="/blog/">
-					<ArrowLeft aria-hidden="true" size={16} />
-					All articles
-				</Link>
-				<BlogPostTitle
-					as="h1"
-					id="article-title"
-					subtitle={post.subtitle}
-					title={post.title}
-				/>
-				<p className="mt-5 text-muted-foreground text-sm/normal">
-					By {siteName}
-				</p>
+				<div className="mx-auto max-w-7xl">
+					<Link className={blogActionLink} to="/blog/">
+						<ArrowLeft aria-hidden="true" size={16} />
+						All articles
+					</Link>
+					<BlogPostTitle
+						as="h1"
+						id="article-title"
+						subtitle={post.subtitle}
+						title={post.title}
+					/>
+					<p className="mt-4 text-muted-foreground text-sm/normal">
+						By {siteName}
+					</p>
+				</div>
 			</header>
 			<div className={`pb-[clamp(3rem,7vw,6rem)] ${blogGutter}`}>
-				<BlogPhoto caption={imageCaption} cover image={post.image} />
+				<BlogPhoto caption={imageCaption} image={post.image} />
 				<div
-					className={`mx-auto mt-[clamp(2.5rem,6vw,5rem)] grid max-w-[75rem] gap-[clamp(2.5rem,5vw,5rem)] min-[55rem]:grid-cols-[minmax(12rem,1fr)_minmax(0,3fr)] ${blogAnchorOffset}`}
+					className={`mx-auto mt-[clamp(1.75rem,5vw,4rem)] grid max-w-[75rem] gap-[clamp(1.75rem,4vw,4rem)] min-[56rem]:grid-cols-[minmax(12rem,1fr)_minmax(0,3fr)] ${blogAnchorOffset}`}
 					id="article-start"
 				>
 					<BlogContents sections={post.sections} />
@@ -92,10 +96,16 @@ export function BlogArticle({ imageCaption, post }: BlogArticleProps) {
 }
 
 function BlogContents({ sections }: { sections: readonly BlogSection[] }) {
+	const sectionIds = useMemo(
+		() => ["article-start", ...sections.map(({ id }) => id)],
+		[sections]
+	);
+	const activeId = useActiveSection(sectionIds);
+
 	return (
 		<nav
 			aria-labelledby="article-contents"
-			className="self-start border-border border-y py-4 min-[55rem]:sticky min-[55rem]:top-[calc(var(--home-nav-compact)+1.25rem)]"
+			className="self-start border-border border-y py-4 min-[56rem]:sticky min-[56rem]:top-[calc(var(--home-nav-compact)+1.25rem)]"
 		>
 			<h2
 				className="font-sans font-semibold text-sm/[1.5]"
@@ -103,17 +113,21 @@ function BlogContents({ sections }: { sections: readonly BlogSection[] }) {
 			>
 				In this article
 			</h2>
-			<ul className="mt-2 grid list-none gap-x-4 gap-y-1 min-[22.5rem]:max-[55rem]:grid-cols-2">
-				{sections.map(({ id, label }) => (
-					<li key={id}>
-						<a
-							className={`inline-flex min-h-11 items-center text-sm/[1.45] ${blogTextLink}`}
-							href={`#${id}`}
-						>
-							{label}
-						</a>
-					</li>
-				))}
+			<ul className="mt-2 grid list-none gap-x-4 gap-y-1 min-[22.5rem]:max-[56rem]:grid-cols-2">
+				{sections.map(({ id, label }) => {
+					const active = activeId === id;
+					return (
+						<li key={id}>
+							<a
+								aria-current={active ? "location" : undefined}
+								className={`flex min-h-11 items-center py-1 text-sm/[1.45] decoration-1 underline-offset-[0.24em] hover:underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-4 ${active ? "underline decoration-current" : "no-underline decoration-muted-foreground"}`}
+								href={`#${id}`}
+							>
+								{label}
+							</a>
+						</li>
+					);
+				})}
 			</ul>
 		</nav>
 	);
