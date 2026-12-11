@@ -9,9 +9,10 @@ export const furnitureManufacturer = {
 	subtitle: "Custom Furniture & Interior Solutions",
 	seoTitle: "Furniture Manufacturer in Delhi NCR | FK Furniture & Interior",
 	description:
-		"Looking for a furniture manufacturer in Delhi NCR? FK Furniture & Interior offers custom furniture, premium craftsmanship and interior solutions for residential, commercial and hospitality spaces.",
+		"Learn how to choose a furniture manufacturer in Delhi NCR for custom home, office and hotel furniture, from materials and craftsmanship to installation.",
 	excerpt:
 		"What to look for in a furniture manufacturer, from bespoke pieces for homes and offices to hotel furniture and turnkey interiors.",
+	relatedSlug: "interior-designer-delhi-ncr",
 	image: {
 		alt: "Hotel lobby with green lounge chairs, a sofa, brass tables and a chandelier",
 		caption: "Lobby at Resort De Coracao, Tapovan, Rishikesh",
@@ -19,6 +20,7 @@ export const furnitureManufacturer = {
 		srcSet: bandSrcSet("/home/lobby.webp"),
 		width: 1280,
 		height: 853,
+		projectSlug: "resort-de-coracao",
 	},
 	introduction: [
 		"It is important to find an appropriate furniture manufacturer in Delhi NCR in order to achieve functional, beautiful and durable interiors. This may be needed if you want to decorate a luxurious home, furnish a hotel, establish a business office or renovate a commercial space because good quality furniture plays a vital role in the customer experience.",

@@ -7,32 +7,24 @@ import { useMemo } from "react";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { siteName } from "@/lib/seo";
 
-import { type BlogImage, BlogPhoto } from "./blog-photo";
+import { BlogPhoto } from "./blog-photo";
 import { BlogPostTitle } from "./blog-post-title";
+import type { BlogPost } from "./blog-posts";
 import { blogAnchorOffset, blogGutter, blogTextLink } from "./blog-styles";
-
-interface BlogSection {
-	id: string;
-	label: string;
-	paragraphs: readonly string[];
-	title: string;
-}
 
 interface BlogArticleProps {
 	imageCaption?: ReactNode;
-	post: {
-		closing: string;
-		image: BlogImage;
-		introduction: readonly string[];
-		sections: readonly BlogSection[];
-		subtitle: string;
-		title: string;
-	};
+	post: BlogPost;
+	relatedPost?: Pick<BlogPost, "slug" | "title">;
 }
 
 const blogActionLink = `inline-flex min-h-11 items-center gap-2 text-sm ${blogTextLink}`;
 
-export function BlogArticle({ imageCaption, post }: BlogArticleProps) {
+export function BlogArticle({
+	imageCaption,
+	post,
+	relatedPost,
+}: BlogArticleProps) {
 	return (
 		<article aria-labelledby="article-title">
 			<header
@@ -41,7 +33,7 @@ export function BlogArticle({ imageCaption, post }: BlogArticleProps) {
 				<div className="mx-auto max-w-7xl">
 					<Link className={blogActionLink} to="/blog/">
 						<ArrowLeft aria-hidden="true" size={16} />
-						All articles
+						Blog
 					</Link>
 					<BlogPostTitle
 						as="h1"
@@ -87,6 +79,18 @@ export function BlogArticle({ imageCaption, post }: BlogArticleProps) {
 							</section>
 						))}
 						<p className="mb-[1em]">{post.closing}</p>
+						{relatedPost ? (
+							<p className="mt-8 text-base">
+								Also read{" "}
+								<Link
+									className={blogTextLink}
+									params={{ slug: relatedPost.slug }}
+									to="/blog/$slug/"
+								>
+									{relatedPost.title}
+								</Link>
+							</p>
+						) : null}
 						<BlogArticleActions />
 					</div>
 				</div>
@@ -95,7 +99,7 @@ export function BlogArticle({ imageCaption, post }: BlogArticleProps) {
 	);
 }
 
-function BlogContents({ sections }: { sections: readonly BlogSection[] }) {
+function BlogContents({ sections }: { sections: BlogPost["sections"] }) {
 	const sectionIds = useMemo(
 		() => ["article-start", ...sections.map(({ id }) => id)],
 		[sections]
@@ -140,7 +144,7 @@ function BlogArticleActions() {
 				className={buttonVariants({ className: "min-h-11" })}
 				to="/services/"
 			>
-				Explore our services
+				Explore furniture and interior design services
 				<ArrowUpRight aria-hidden="true" size={16} />
 			</Link>
 			<Link className={blogActionLink} to="/contact/">

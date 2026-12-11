@@ -2,17 +2,18 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { BlogArticle } from "@/components/blog/blog-article";
 import { BlogLayout } from "@/components/blog/blog-layout";
+import { getBlogPost } from "@/components/blog/blog-posts";
 import { blogTextLink } from "@/components/blog/blog-styles";
-import { furnitureManufacturer } from "@/components/blog/furniture-manufacturer";
 import { jsonLd, pageHead, siteName } from "@/lib/seo";
 import { siteUrl } from "@/lib/site-urls";
 
 export const Route = createFileRoute("/blog/$slug")({
 	loader: ({ params }) => {
-		if (params.slug !== furnitureManufacturer.slug) {
+		const post = getBlogPost(params.slug);
+		if (!post) {
 			throw notFound();
 		}
-		return furnitureManufacturer;
+		return post;
 	},
 	head: ({ loaderData: post }) => {
 		if (!post) {
@@ -23,6 +24,13 @@ export const Route = createFileRoute("/blog/$slug")({
 				],
 			};
 		}
+		const url = siteUrl(post.path);
+		const author = {
+			"@type": "Organization",
+			name: siteName,
+			url: siteUrl("/"),
+		};
+
 		return {
 			...pageHead({
 				title: post.seoTitle,
@@ -36,37 +44,64 @@ export const Route = createFileRoute("/blog/$slug")({
 					"@type": "BlogPosting",
 					headline: `${post.title} – ${post.subtitle}`,
 					description: post.description,
-					image: siteUrl(post.image.src),
-					mainEntityOfPage: siteUrl(post.path),
-					author: {
-						"@type": "Organization",
-						name: siteName,
-						url: siteUrl("/"),
+					url,
+					image: {
+						"@type": "ImageObject",
+						url: siteUrl(post.image.src),
+						width: post.image.width,
+						height: post.image.height,
 					},
+					mainEntityOfPage: { "@type": "WebPage", "@id": url },
+					author,
+					publisher: author,
+				}),
+				jsonLd({
+					"@type": "BreadcrumbList",
+					itemListElement: [
+						{
+							"@type": "ListItem",
+							position: 1,
+							name: "Blog",
+							item: siteUrl("/blog/"),
+						},
+						{
+							"@type": "ListItem",
+							position: 2,
+							name: post.title,
+							item: url,
+						},
+					],
 				}),
 			],
 		};
 	},
-	component: FurnitureManufacturerArticle,
+	component: BlogPostPage,
 });
 
-function FurnitureManufacturerArticle() {
+function BlogPostPage() {
 	const post = Route.useLoaderData();
+	const { projectSlug } = post.image;
+	const relatedPost = post.relatedSlug
+		? getBlogPost(post.relatedSlug)
+		: undefined;
 
 	return (
 		<BlogLayout skipLabel="Skip to article" skipTo="#article-start">
 			<main>
 				<BlogArticle
 					imageCaption={
-						<Link
-							className={blogTextLink}
-							params={{ slug: "resort-de-coracao" }}
-							to="/projects/$slug/"
-						>
-							{post.image.caption}
-						</Link>
+						projectSlug ? (
+							<Link
+								className={blogTextLink}
+								params={{ slug: projectSlug }}
+								to="/projects/$slug/"
+							>
+								{post.image.caption}
+							</Link>
+						) : undefined
 					}
 					post={post}
+					relatedPost={relatedPost}
 				/>
 			</main>
 		</BlogLayout>

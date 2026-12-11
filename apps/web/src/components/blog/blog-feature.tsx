@@ -14,9 +14,10 @@ interface BlogFeatureProps {
 		subtitle: string;
 		title: string;
 	};
+	priority: boolean;
 }
 
-export function BlogFeature({ post }: BlogFeatureProps) {
+export function BlogFeature({ post, priority }: BlogFeatureProps) {
 	const titleId = `featured-${post.slug}`;
 
 	return (
@@ -59,8 +60,9 @@ export function BlogFeature({ post }: BlogFeatureProps) {
 						alt={post.image.alt}
 						className="absolute inset-0 h-full w-full object-cover"
 						decoding="async"
-						fetchPriority="high"
+						fetchPriority={priority ? "high" : undefined}
 						height={post.image.height}
+						loading={priority ? undefined : "lazy"}
 						sizes="(min-width: 100rem) 53rem, (min-width: 80rem) 53vw, (min-width: 56rem) 45vw, 90vw"
 						src={post.image.src}
 						srcSet={post.image.srcSet}
