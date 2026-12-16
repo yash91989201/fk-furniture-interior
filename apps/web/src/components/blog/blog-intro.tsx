@@ -15,8 +15,9 @@ export function BlogIntro() {
 			<p
 				className={`mt-[clamp(1rem,2.5vw,2rem)] max-w-[40ch] ${blogLead} ${blogMutedOnDark}`}
 			>
-				Guides to choosing an interior designer and planning custom furniture
-				for homes, offices and hospitality spaces in Delhi NCR.
+				Guides to choosing an interior designer, planning home interiors and
+				sourcing custom furniture for homes, offices and hospitality spaces in
+				Delhi NCR.
 			</p>
 		</section>
 	);

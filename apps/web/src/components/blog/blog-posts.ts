@@ -1,5 +1,7 @@
+import { bestInteriorDesignerCompany } from "./best-interior-designer-company";
 import type { BlogImage } from "./blog-photo";
 import { furnitureManufacturer } from "./furniture-manufacturer";
+import { homeInteriorDesigners } from "./home-interior-designers";
 import { interiorDesigner } from "./interior-designer";
 
 interface BlogSection {
@@ -26,6 +28,8 @@ export interface BlogPost {
 
 export const blogPosts: readonly BlogPost[] = [
 	interiorDesigner,
+	bestInteriorDesignerCompany,
+	homeInteriorDesigners,
 	furnitureManufacturer,
 ];
 

@@ -10,7 +10,7 @@ export const interiorDesigner = {
 		"Looking for an interior designer in Delhi NCR? Explore customized interior design, furniture solutions and stylish spaces for homes, offices and commercial properties.",
 	excerpt:
 		"What to look for in a Delhi NCR interior designer, from space planning and lighting to custom furniture for homes, offices and commercial spaces.",
-	relatedSlug: "furniture-manufacturer-in-delhi-ncr",
+	relatedSlug: "best-interior-designer-company-delhi-ncr",
 	image: {
 		...projectImages.guestRoomBed,
 		caption: "Guest room at Resort De Coracao, Tapovan, Rishikesh",
