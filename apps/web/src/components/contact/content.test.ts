@@ -1,6 +1,22 @@
 import { describe, expect, it } from "bun:test";
 
-import { buildEnquiryMailto, contactEmail } from "./content";
+import {
+	buildEnquiryMailto,
+	contactEmail,
+	requirementOptions,
+} from "./content";
+
+describe("requirementOptions", () => {
+	it("keeps the separate Contact list unchanged", () => {
+		expect(requirementOptions).toEqual([
+			"New project",
+			"Renovation or upgrade",
+			"Design consultation",
+			"Furniture quotation",
+			"Turnkey project",
+		]);
+	});
+});
 
 describe("buildEnquiryMailto", () => {
 	it("addresses the verified email and encodes the enquiry", () => {
@@ -40,5 +56,34 @@ describe("buildEnquiryMailto", () => {
 		expect(body).not.toContain("Phone:");
 		expect(body).not.toContain("Company or hotel:");
 		expect(body).toContain("Name: Dev");
+	});
+
+	it("decodes a custom draft with multiline text and special characters once", () => {
+		const url = new URL(
+			buildEnquiryMailto({
+				city: "Gurugram",
+				company: "Casa & Co",
+				details: "Lobby seating\nwith brass & teak — ₹2,50,000",
+				email: "asha@example.com",
+				name: "Asha Rao",
+				phone: "+91 90000 00000",
+				requirement: "Custom message",
+			})
+		);
+		const body = url.searchParams.get("body") ?? "";
+
+		expect(url.searchParams.get("subject")).toBe(
+			"Project enquiry — Asha Rao, Gurugram"
+		);
+		expect(body.match(/Custom message/g)).toHaveLength(1);
+		expect(body).toContain("Requirement: Custom message");
+		expect(body).toContain("Name: Asha Rao");
+		expect(body).toContain("Email: asha@example.com");
+		expect(body).toContain("Phone: +91 90000 00000");
+		expect(body).toContain("Company or hotel: Casa & Co");
+		expect(body).toContain("Project city: Gurugram");
+		expect(body).toContain(
+			"\n\nProject details:\nLobby seating\nwith brass & teak — ₹2,50,000"
+		);
 	});
 });

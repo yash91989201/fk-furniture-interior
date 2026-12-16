@@ -1,6 +1,10 @@
 /** biome-ignore-all lint/performance/noJsxPropsBind: handlers close over form state */
 import { Button } from "@fk-furniture-interior/ui/components/button";
-import { Field, FieldGroup } from "@fk-furniture-interior/ui/components/field";
+import {
+	Field,
+	FieldError,
+	FieldGroup,
+} from "@fk-furniture-interior/ui/components/field";
 import { Input } from "@fk-furniture-interior/ui/components/input";
 import {
 	Select,
@@ -11,7 +15,13 @@ import {
 	SelectValue,
 } from "@fk-furniture-interior/ui/components/select";
 import { Textarea } from "@fk-furniture-interior/ui/components/textarea";
-import { type ChangeEvent, type FormEvent, useEffect, useState } from "react";
+import {
+	type ChangeEvent,
+	type FormEvent,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
 
 import {
 	buildEnquiryMailto,
@@ -20,6 +30,8 @@ import {
 } from "@/components/contact/content";
 
 import { enquiryOptions } from "./content";
+
+const CUSTOM_MESSAGE = "Custom message";
 
 const HOME_COPY = {
 	body: "Share the location, scope and timeline, with drawings, renders or a BOQ if you have them. We reply with questions or a quotation plan.",
@@ -43,6 +55,8 @@ export function Enquiry({
 			? `I would like to discuss ${presetCategory.toLowerCase()}.`
 			: ""
 	);
+	const [messageError, setMessageError] = useState<string | null>(null);
+	const messageFieldRef = useRef<HTMLTextAreaElement>(null);
 
 	useEffect(() => {
 		setMounted(true);
@@ -52,10 +66,17 @@ export function Enquiry({
 		event.preventDefault();
 		const data = new FormData(event.currentTarget);
 		const value = (key: string) => String(data.get(key) ?? "").trim();
+		const details = value("message");
+		if (requirement === CUSTOM_MESSAGE && !details) {
+			setMessageError("Enter a custom message.");
+			messageFieldRef.current?.focus();
+			return;
+		}
+		setMessageError(null);
 		window.location.href = buildEnquiryMailto({
 			city: value("city"),
 			company: value("company") || undefined,
-			details: value("message"),
+			details,
 			email: value("email"),
 			name: value("name"),
 			phone: value("phone") || undefined,
@@ -66,12 +87,24 @@ export function Enquiry({
 	function handleRequirementChange(value: unknown) {
 		if (typeof value === "string") {
 			setRequirement(value);
+			setMessageError(null);
 		}
 	}
 
 	function handleMessageChange(event: ChangeEvent<HTMLTextAreaElement>) {
 		setMessage(event.currentTarget.value);
+		setMessageError(null);
 	}
+
+	function handleMessageInvalid(event: FormEvent<HTMLTextAreaElement>) {
+		if (requirement === CUSTOM_MESSAGE) {
+			event.preventDefault();
+			setMessageError("Enter a custom message.");
+			messageFieldRef.current?.focus();
+		}
+	}
+
+	const isCustomMessage = requirement === CUSTOM_MESSAGE;
 
 	const formFields = (
 		<>
@@ -149,16 +182,28 @@ export function Enquiry({
 					</SelectContent>
 				</Select>
 			</Field>
-			<Field className="home-full">
+			<Field className="home-full" data-invalid={Boolean(messageError)}>
 				<Textarea
-					aria-label="About your project"
+					aria-describedby={messageError ? "enquiry-message-error" : undefined}
+					aria-invalid={messageError ? true : undefined}
+					aria-label={isCustomMessage ? "Custom message" : "About your project"}
 					id="enquiry-message"
 					name="message"
 					onChange={handleMessageChange}
-					placeholder="The space, the scope, and what you need"
+					onInvalid={handleMessageInvalid}
+					placeholder={
+						isCustomMessage
+							? "Describe your custom requirement"
+							: "The space, the scope, and what you need"
+					}
+					ref={messageFieldRef}
+					required={isCustomMessage}
 					surface="line"
 					value={message}
 				/>
+				{messageError ? (
+					<FieldError id="enquiry-message-error">{messageError}</FieldError>
+				) : null}
 			</Field>
 		</>
 	);

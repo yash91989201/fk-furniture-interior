@@ -190,4 +190,5 @@ export const enquiryOptions = [
 	"Furniture quotation",
 	"Turnkey project enquiry",
 	"Factory visit",
+	"Custom message",
 ] as const;
