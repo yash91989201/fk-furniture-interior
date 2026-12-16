@@ -1,4 +1,6 @@
+import { type Project, projects } from "@/components/projects/content";
 import { projectImages } from "@/components/projects/project-images";
+import { projectPhotography } from "@/components/projects/project-photography";
 
 export const galleryCategories = [
 	{ id: "all", label: "All work" },
@@ -14,6 +16,10 @@ export const galleryCategories = [
 		id: "restaurants-banquets",
 		label: "Restaurants & banquets",
 	},
+	{
+		id: "airport-lounges",
+		label: "Airport lounges",
+	},
 ] as const;
 
 export type GalleryCategory = (typeof galleryCategories)[number];
@@ -22,19 +28,21 @@ export type GalleryWorkCategory = Exclude<GalleryCategoryId, "all">;
 
 export interface GalleryImage {
 	alt: string;
+	avifSrcSet?: string;
 	height: number;
-	sizes?: string;
 	src: string;
 	srcSet?: string;
 	width: number;
 }
+
+export type GalleryProject = Pick<Project, "location" | "name" | "slug">;
 
 export interface GalleryWork {
 	category: GalleryWorkCategory;
 	details?: { finish?: string; hardware?: string; material?: string };
 	emphasis?: "standard" | "tall" | "wide";
 	image: GalleryImage;
-	project?: { location: string; name: string };
+	project: GalleryProject;
 	/** Stable id passed into the enquiry form. */
 	reference: string;
 	scope: string;
@@ -42,18 +50,13 @@ export interface GalleryWork {
 	space: string;
 }
 
-const project = {
-	name: "Resort De Coracao",
-	location: "Tapovan, Rishikesh",
-} as const;
+const resortSlug = "resort-de-coracao";
 
-// Four photographs confirmed to show Resort De Coracao in the company profile.
-export const galleryWorks: GalleryWork[] = [
+const legacyResortWorks: readonly Omit<GalleryWork, "project">[] = [
 	{
 		category: "lobby-reception",
 		emphasis: "wide",
 		image: projectImages.lobbyLounge,
-		project,
 		reference: "RDC-01",
 		scope:
 			"Lounge seating, brass tables and staircase in the lobby and reception area.",
@@ -62,7 +65,6 @@ export const galleryWorks: GalleryWork[] = [
 	{
 		category: "hotel-guest-rooms",
 		image: projectImages.guestRoomBed,
-		project,
 		reference: "RDC-02",
 		scope: "Bed, timber desk, artwork and curtains in a guest room.",
 		space: "Guest room",
@@ -70,7 +72,6 @@ export const galleryWorks: GalleryWork[] = [
 	{
 		category: "lobby-reception",
 		image: projectImages.lounge,
-		project,
 		reference: "RDC-03",
 		scope:
 			"Green armchairs, a long sofa and brass tables in the reception lounge.",
@@ -79,12 +80,152 @@ export const galleryWorks: GalleryWork[] = [
 	{
 		category: "restaurants-banquets",
 		image: projectImages.dining,
-		project,
 		reference: "RDC-04",
 		scope: "Laid tables and upholstered chairs in the resort dining room.",
 		space: "Dining room",
 	},
 ];
+
+interface CuratedSceneMeta {
+	category: GalleryWorkCategory;
+	reference: string;
+	space: string;
+}
+
+// Keyed by durable scene id so references stay stable across sorting and
+// additions. A published project without a matching entry falls back to its
+// cover scene when that cover has metadata here.
+const curatedScenes: Readonly<Record<string, CuratedSceneMeta>> = {
+	"amritsar-lounge-armchair-seating": {
+		category: "airport-lounges",
+		reference: "AS-LG-01",
+		space: "Lounge seating",
+	},
+	"amritsar-rail-coach-interior": {
+		category: "restaurants-banquets",
+		reference: "AS-RC-01",
+		space: "Dining carriage",
+	},
+	"andhra-house-dining-hall": {
+		category: "restaurants-banquets",
+		reference: "AH-DN-01",
+		space: "Dining hall",
+	},
+	"hotel-omega-guest-room": {
+		category: "hotel-guest-rooms",
+		reference: "HO-GR-01",
+		space: "Guest room",
+	},
+	"nagpur-lounge-armchair-row": {
+		category: "airport-lounges",
+		reference: "NG-LG-01",
+		space: "Lounge seating",
+	},
+	"ranchi-lounge-buffet-seating": {
+		category: "airport-lounges",
+		reference: "RN-LG-01",
+		space: "Lounge dining",
+	},
+	"visakhapatnam-lounge-booths": {
+		category: "airport-lounges",
+		reference: "VZ-LG-01",
+		space: "Lounge seating",
+	},
+};
+
+/**
+ * Selected gallery entries for the currently published projects. Legacy
+ * Resort De Coracao work keeps its original four references. New projects use
+ * their cover scene until a curated scene selection is added.
+ */
+export function getGalleryWorks(
+	publishedProjects: readonly GalleryProject[] = projects
+): GalleryWork[] {
+	const works: GalleryWork[] = [];
+
+	for (const project of publishedProjects) {
+		const attribution: GalleryProject = {
+			location: project.location,
+			name: project.name,
+			slug: project.slug,
+		};
+
+		if (project.slug === resortSlug) {
+			for (const work of legacyResortWorks) {
+				works.push({ ...work, project: attribution });
+			}
+			continue;
+		}
+
+		const scenes = projectPhotography.filter(
+			(scene) => scene.project === project.slug
+		);
+		const cover = scenes.find((scene) => scene.role === "cover") ?? scenes[0];
+		if (!cover) {
+			continue;
+		}
+		const meta = curatedScenes[cover.id];
+		if (!meta) {
+			continue;
+		}
+
+		works.push({
+			category: meta.category,
+			image: {
+				alt: cover.alt,
+				avifSrcSet: cover.avifSrcSet,
+				height: cover.height,
+				src: cover.src,
+				srcSet: cover.srcSet,
+				width: cover.width,
+			},
+			project: attribution,
+			reference: meta.reference,
+			scope: cover.caption ?? cover.alt,
+			space: meta.space,
+		});
+	}
+
+	return works;
+}
+
+export const galleryWorks: GalleryWork[] = getGalleryWorks();
+
+export function getGalleryCategories(
+	works: readonly GalleryWork[] = galleryWorks
+): GalleryCategory[] {
+	return galleryCategories.filter(
+		(category) =>
+			category.id === "all" ||
+			works.some((work) => work.category === category.id)
+	);
+}
+
+export function getGalleryProjects(
+	works: readonly GalleryWork[] = galleryWorks
+): GalleryProject[] {
+	const bySlug = new Map<string, GalleryProject>();
+	for (const work of works) {
+		if (!bySlug.has(work.project.slug)) {
+			bySlug.set(work.project.slug, work.project);
+		}
+	}
+	return [...bySlug.values()];
+}
+
+export function describeGallery(
+	works: readonly GalleryWork[] = galleryWorks
+): string {
+	const collection = getGalleryProjects(works);
+	if (collection.length === 1) {
+		const [onlyProject] = collection;
+		return `See bespoke furniture and interiors by FK Furniture & Interior at ${onlyProject.name}${onlyProject.location ? ` in ${onlyProject.location}` : ""}.`;
+	}
+	const spaces = getGalleryCategories(works)
+		.filter((category) => category.id !== "all")
+		.map((category) => category.label.toLowerCase());
+	return `Browse ${works.length} furniture and interior photographs from ${collection.length} FK Furniture & Interior projects, covering ${spaces.join(", ")}.`;
+}
 
 // Shared Tailwind roles, matching the type and spacing ladder used on About.
 export const gallerySection =

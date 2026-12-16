@@ -5,6 +5,8 @@ import {
 	galleryLabel,
 	galleryLead,
 	galleryWorks,
+	getGalleryCategories,
+	getGalleryProjects,
 } from "./content";
 
 const entryFields = [
@@ -31,6 +33,12 @@ const entryFields = [
 ] as const;
 
 export function GalleryHero() {
+	const projects = getGalleryProjects();
+	const spaces = getGalleryCategories()
+		.filter((category) => category.id !== "all")
+		.map((category) => category.label.toLowerCase());
+	const onlyProject = projects.length === 1 ? projects[0] : undefined;
+
 	return (
 		<section
 			aria-labelledby="gallery-title"
@@ -47,13 +55,14 @@ export function GalleryHero() {
 						<em className="font-normal italic">Design Gallery</em>
 					</h1>
 					<p className={`${galleryLead} mt-[clamp(1.5rem,3vw,2.25rem)]`}>
-						Lobby, guest room, reception lounge and dining room from our resort
-						project in Rishikesh.
+						{onlyProject
+							? `Photographs from ${onlyProject.name}${onlyProject.location ? ` in ${onlyProject.location}` : ""}.`
+							: `Photographs from ${projects.length} completed interior projects.`}
 					</p>
 					<p className={`${galleryBody} mt-[1.25rem] max-w-[52ch]`}>
-						The project covered the lobby and reception, guest rooms, dining,
-						furniture, lighting and finishes, in BWP marine ply and natural teak
-						veneer with commercial-grade hardware.
+						Browse {spaces.join(", ")}. Each entry lists the space, scope,
+						confirmed specification and a stable reference for project
+						enquiries.
 					</p>
 					<div className="mt-[clamp(1.75rem,3vw,2.5rem)] flex flex-wrap items-center gap-x-6 gap-y-3">
 						<a
@@ -100,8 +109,8 @@ export function GalleryHero() {
 						))}
 					</ol>
 					<p className="mt-[1.25rem] max-w-[34ch] text-[0.75rem] text-muted-foreground leading-[1.55]">
-						All photographs show Resort De Coracao. More projects will be added
-						as they are cleared for publication.
+						Photographs from{" "}
+						{projects.map((project) => project.name).join(", ")}.
 					</p>
 				</aside>
 			</div>

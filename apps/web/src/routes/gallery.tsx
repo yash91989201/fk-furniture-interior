@@ -1,9 +1,11 @@
 /** biome-ignore-all lint/performance/noJsxPropsBind: gallery state handlers */
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import type {
-	GalleryCategoryId,
-	GalleryWork,
+import { useEffect, useRef, useState } from "react";
+import {
+	describeGallery,
+	type GalleryCategoryId,
+	type GalleryWork,
+	galleryWorks,
 } from "@/components/gallery/content";
 import { GalleryEnquiry } from "@/components/gallery/gallery-enquiry";
 import { GalleryFilters } from "@/components/gallery/gallery-filters";
@@ -12,7 +14,6 @@ import { GalleryHero } from "@/components/gallery/gallery-hero";
 import { GalleryLightbox } from "@/components/gallery/gallery-lightbox";
 import { SiteFooter } from "@/components/home/site-footer";
 import { SiteNav } from "@/components/home/site-nav";
-import { projectImages } from "@/components/projects/project-images";
 import { usePrefersReducedMotion } from "@/hooks/use-media";
 import { pageHead } from "@/lib/seo";
 
@@ -21,10 +22,9 @@ export const Route = createFileRoute("/gallery")({
 	head: () =>
 		pageHead({
 			title: "Furniture & Interior Design Gallery | FK Furniture",
-			description:
-				"See bespoke furniture and interiors by FK Furniture & Interior at Resort De Coracao in Tapovan, Rishikesh.",
+			description: describeGallery(),
 			path: "/gallery/",
-			image: projectImages.lounge,
+			image: galleryWorks[0]?.image,
 		}),
 });
 
@@ -34,6 +34,7 @@ function GalleryComponent() {
 	const [selected, setSelected] = useState<GalleryWork | null>(null);
 	const [reference, setReference] = useState("");
 	const [focusEnquiry, setFocusEnquiry] = useState(false);
+	const triggerRef = useRef<HTMLElement | null>(null);
 
 	useEffect(() => {
 		if (!focusEnquiry) {
@@ -48,15 +49,26 @@ function GalleryComponent() {
 		setFocusEnquiry(false);
 	}, [focusEnquiry, reduced]);
 
+	useEffect(() => {
+		if (selected || !triggerRef.current) {
+			return;
+		}
+		const trigger = triggerRef.current;
+		triggerRef.current = null;
+		trigger.focus();
+	}, [selected]);
+
 	function handleClose() {
 		setSelected(null);
 	}
 
-	function handleOpen(work: GalleryWork) {
+	function handleOpen(work: GalleryWork, trigger: HTMLElement) {
+		triggerRef.current = trigger;
 		setSelected(work);
 	}
 
 	function handleInquire(itemReference: string) {
+		triggerRef.current = null;
 		setSelected(null);
 		setReference(itemReference);
 		setFocusEnquiry(true);

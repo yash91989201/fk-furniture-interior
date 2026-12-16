@@ -5,6 +5,7 @@ import {
 	galleryCategories,
 	galleryDarkSurface,
 	galleryWorks,
+	getGalleryCategories,
 } from "./content";
 
 export function GalleryFilters({
@@ -14,6 +15,7 @@ export function GalleryFilters({
 	active: GalleryCategoryId;
 	onChange: (category: GalleryCategoryId) => void;
 }) {
+	const categories = getGalleryCategories();
 	const visible =
 		active === "all"
 			? galleryWorks.length
@@ -58,7 +60,7 @@ export function GalleryFilters({
 				</div>
 				<fieldset className="flex flex-wrap gap-2 border-0 p-0">
 					<legend className="sr-only">Filter gallery by space</legend>
-					{galleryCategories.map((category) => {
+					{categories.map((category) => {
 						const selected = category.id === active;
 						const count =
 							category.id === "all"

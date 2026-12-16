@@ -1,4 +1,5 @@
 /** biome-ignore-all lint/performance/noJsxPropsBind: dialog actions close over the selected work */
+import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 
@@ -88,9 +89,7 @@ export function GalleryLightbox({
 							className="block max-h-[calc(92svh-2rem)] w-full object-contain max-lg:max-h-[calc(52svh-2rem)]"
 							decoding="async"
 							height={work.image.height}
-							sizes={work.image.sizes}
 							src={work.image.src}
-							srcSet={work.image.srcSet}
 							width={work.image.width}
 						/>
 					</figure>
@@ -104,11 +103,16 @@ export function GalleryLightbox({
 						>
 							{work.space}
 						</h2>
-						{work.project ? (
-							<p className="m-0 mt-[0.45rem] text-[0.8125rem] text-muted-foreground leading-[1.5]">
-								{work.project.name} · {work.project.location}
-							</p>
-						) : null}
+						<p className="m-0 mt-[0.45rem] text-[0.8125rem] text-muted-foreground leading-[1.5]">
+							<Link
+								className="underline decoration-1 underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+								params={{ slug: work.project.slug }}
+								to="/projects/$slug/"
+							>
+								{work.project.name}
+							</Link>
+							{work.project.location ? ` · ${work.project.location}` : null}
+						</p>
 						<p
 							className="m-0 mt-[1.1rem] max-w-[46ch] text-pretty text-[0.9375rem] text-muted-foreground leading-[1.65]"
 							id="gallery-lightbox-description"
