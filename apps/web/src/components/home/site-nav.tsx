@@ -6,6 +6,7 @@ const links = [
 	{ hash: undefined, label: "About", to: "/about/" },
 	{ hash: undefined, label: "Services", to: "/services/" },
 	{ hash: undefined, label: "Projects", to: "/projects/" },
+	{ hash: "project-clients", label: "Our Customers", to: "/projects/" },
 	{ hash: undefined, label: "Gallery", to: "/gallery/" },
 	{ hash: undefined, label: "Blog", to: "/blog/" },
 	{ hash: undefined, label: "FAQ", to: "/faq/" },

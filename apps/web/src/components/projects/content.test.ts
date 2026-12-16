@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 import {
+	getClientProjects,
 	getProject,
 	projectCategories,
 	projectClients,
@@ -57,9 +58,37 @@ describe("project content", () => {
 	});
 
 	it("lists every named client once", () => {
+		expect(projectClients).toHaveLength(11);
 		expect(new Set(projectClients).size).toBe(projectClients.length);
 		for (const project of projects) {
 			expect(projectClients).toContain(project.name);
 		}
+	});
+
+	it("links only published projects for confirmed customers", () => {
+		expect(
+			getClientProjects("Resort De Coracao").map((project) => project.slug)
+		).toEqual(["resort-de-coracao"]);
+		expect(getClientProjects("De Alturas Resort")).toEqual([]);
+		expect(getClientProjects("Not A Client")).toEqual([]);
+	});
+
+	it("groups several properties and rejects unknown slugs", () => {
+		const published = [
+			{ location: "Rishikesh", name: "Multi Site", slug: "site-a" },
+			{ location: "Goa", name: "Multi Site", slug: "site-b" },
+		];
+		const associations = {
+			"Multi Site": ["site-a", "missing-project", "site-b", "site-a"],
+		};
+
+		expect(
+			getClientProjects("Multi Site", associations, published).map(
+				(project) => project.slug
+			)
+		).toEqual(["site-a", "site-b"]);
+		expect(
+			getClientProjects("Multi Site", { "Multi Site": ["missing-project"] })
+		).toEqual([]);
 	});
 });

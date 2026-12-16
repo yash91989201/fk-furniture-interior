@@ -926,9 +926,9 @@ html.lenis:has(.home-page) {
 	}
 }
 
-/* Full nav row needs ~1248px: seven links (403px) plus brand, CTA, gutters
+/* Full nav row needs ~1460px: eight links plus brand, CTA, gutters
    and one gap of slack per side; below that the menu carries the links. */
-@media (max-width: 78rem) {
+@media (max-width: 92rem) {
 	.home-nav-links,
 	.home-nav-row > .home-nav-cta {
 		display: none;

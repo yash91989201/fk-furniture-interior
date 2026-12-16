@@ -116,6 +116,34 @@ export const projectClients = [
 	"Maps of Group",
 ] as const;
 
+// Only confirmed client-to-project relationships belong here.
+export const clientProjectSlugs: Readonly<Record<string, readonly string[]>> = {
+	"Resort De Coracao": ["resort-de-coracao"],
+};
+
+export type ClientProject = Pick<Project, "location" | "name" | "slug">;
+
+export function getClientProjects(
+	client: string,
+	associations: Readonly<
+		Record<string, readonly string[]>
+	> = clientProjectSlugs,
+	publishedProjects: readonly ClientProject[] = projects
+): ClientProject[] {
+	const slugs = associations[client];
+	if (!slugs) {
+		return [];
+	}
+	const linked: ClientProject[] = [];
+	for (const slug of new Set(slugs)) {
+		const project = publishedProjects.find((item) => item.slug === slug);
+		if (project) {
+			linked.push(project);
+		}
+	}
+	return linked;
+}
+
 // Shared Tailwind roles, matching the type and spacing ladder used on Gallery.
 export const projectsSection =
 	"pl-[max(var(--home-gutter),env(safe-area-inset-left))] pr-[max(var(--home-gutter),env(safe-area-inset-right))] py-[clamp(3.5rem,7vw,6.5rem)] [scroll-margin-top:calc(var(--home-nav-compact)+0.75rem)]";
