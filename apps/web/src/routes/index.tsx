@@ -89,7 +89,7 @@ function HomeComponent() {
 				<ReactLenis options={SCROLL_OPTIONS} root />
 			) : null}
 			<a className="home-skip" href="#fk-projects">
-				Skip to selected project
+				Skip to project showcase
 			</a>
 			<SiteNav />
 			<main>

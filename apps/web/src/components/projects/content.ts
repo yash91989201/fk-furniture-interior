@@ -42,6 +42,14 @@ export interface Project {
 	summary: string;
 }
 
+export function orderFeaturedProjects<T extends { featured?: boolean }>(
+	catalogue: readonly T[]
+): T[] {
+	return [...catalogue].sort(
+		(a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+	);
+}
+
 export function categoryLabel(category: ProjectSector): string {
 	const match = projectCategories.find((item) => item.id === category);
 	return match?.label ?? category;

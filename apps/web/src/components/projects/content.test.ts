@@ -6,6 +6,7 @@ import {
 	clientProjectSlugs,
 	getClientProjects,
 	getProject,
+	orderFeaturedProjects,
 	projectCategories,
 	projectClients,
 	projects,
@@ -41,6 +42,22 @@ describe("project content", () => {
 			expect(getProject(slug)?.slug).toBe(slug);
 		}
 		expect(getProject("not-a-project")).toBeUndefined();
+	});
+
+	it("keeps the featured project first and preserves catalogue order", () => {
+		const catalogue = [
+			{ slug: "first" },
+			{ featured: true, slug: "featured" },
+			{ featured: true, slug: "also-featured" },
+			{ featured: false, slug: "last" },
+		];
+
+		expect(
+			orderFeaturedProjects(catalogue).map((project) => project.slug)
+		).toEqual(["featured", "also-featured", "first", "last"]);
+		expect(
+			orderFeaturedProjects([{ slug: "only" }]).map((project) => project.slug)
+		).toEqual(["only"]);
 	});
 
 	it("uses only defined sector labels", () => {

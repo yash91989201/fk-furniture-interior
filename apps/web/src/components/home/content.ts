@@ -44,19 +44,6 @@ export const photos = {
 	},
 } as const;
 
-export const projects = [
-	{
-		id: "hospitality",
-		type: "Hospitality",
-		name: "Resort De Coracao",
-		location: "Tapovan, Rishikesh",
-		image: photos.lobbyLounge,
-		slug: "resort-de-coracao",
-		scope:
-			"A resort in Tapovan, Rishikesh. Scope covered the lobby and reception, guest rooms, dining, furniture, lighting and finishes, in BWP marine ply and natural teak veneer with commercial-grade hardware.",
-	},
-] as const;
-
 export const services = [
 	{
 		title: "Interior design & execution",

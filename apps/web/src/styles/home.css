@@ -1664,11 +1664,53 @@
 	color: var(--card);
 }
 
-.home-projects-cinema .home-cinema-caption h2 {
-	margin: 0 0 1.25rem;
+.home-projects-cinema .home-cinema-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.5rem;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 1.25rem;
+}
+
+.home-projects-cinema .home-cinema-head h2 {
+	margin: 0;
 	font: 400 0.9375rem / 1.4 var(--font-sans);
 	color: color-mix(in oklab, var(--card) 82%, transparent);
 	letter-spacing: 0.02em;
+}
+
+.home-projects-cinema .home-cinema-controls {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+.home-projects-cinema .home-cinema-controls button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	color: var(--card);
+	cursor: pointer;
+	background: color-mix(in oklab, var(--secondary) 62%, transparent);
+	border: 1px solid color-mix(in oklab, var(--card) 35%, transparent);
+	border-radius: 0;
+}
+
+.home-projects-cinema .home-cinema-controls button:hover {
+	background: color-mix(in oklab, var(--secondary) 82%, transparent);
+}
+
+.home-projects-cinema .home-cinema-position {
+	min-width: 4ch;
+	margin: 0;
+	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
+	color: color-mix(in oklab, var(--card) 86%, transparent);
+	text-align: center;
 }
 
 .home-projects-cinema .home-cinema-title {
@@ -1724,7 +1766,8 @@
 	color: var(--muted-foreground);
 }
 
-.home-projects-cinema a:focus-visible {
+.home-projects-cinema a:focus-visible,
+.home-projects-cinema .home-cinema-controls button:focus-visible {
 	outline: 2px solid var(--ring);
 	outline-offset: 5px;
 }
