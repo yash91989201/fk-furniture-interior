@@ -13,7 +13,7 @@ export function WhyFk() {
 		>
 			<div className="why-fk-rail">
 				<h2 className="why-fk-title" id="services-why-title">
-					Why work with FK
+					Why work with FK Furnitures
 				</h2>
 				<p className="why-fk-intro">
 					Forty years in hospitality interiors, and one team from specification
