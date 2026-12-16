@@ -62,6 +62,7 @@ export function Process() {
 	});
 	const progress = reduced ? rawProgress : sprungProgress;
 	const step = processSteps[active] ?? processSteps[0];
+	const conditionsNote = "note" in step ? step.note : null;
 
 	function choose(index: number) {
 		const next = Math.max(0, Math.min(LAST_STEP, index));
@@ -238,6 +239,9 @@ export function Process() {
 								<h3 id="fk-step-title">{step.title}</h3>
 								<p>{step.description}</p>
 								<p className="home-deliverable">{step.deliverable}</p>
+								{conditionsNote ? (
+									<p className="home-conditions">{conditionsNote}</p>
+								) : null}
 							</motion.div>
 						</div>
 						<div>

@@ -1,3 +1,5 @@
+import { conditionsApplyNote } from "../../lib/warranty";
+
 // Supplied project photographs; alts describe what the frame shows.
 export const photos = {
 	guestRoom: {
@@ -163,7 +165,8 @@ export const distinctions = [
 	},
 	{
 		term: "Manufacturing warranty",
-		text: "Five years on manufacturing, under normal commercial use.",
+		text: "Five years on manufacturing, under normal commercial use*.",
+		note: conditionsApplyNote,
 	},
 ] as const;
 

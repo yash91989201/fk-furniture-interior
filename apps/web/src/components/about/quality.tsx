@@ -54,6 +54,11 @@ export function Quality() {
 							className={`${factText} text-[color-mix(in_oklch,var(--secondary-foreground)_80%,var(--secondary))]`}
 						>
 							{check.text}
+							{"note" in check ? (
+								<span className="mt-[0.35rem] block text-[0.8125rem] leading-[1.5]">
+									{check.note}
+								</span>
+							) : null}
 						</dd>
 					</div>
 				))}

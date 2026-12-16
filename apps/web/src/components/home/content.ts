@@ -1,3 +1,5 @@
+import { conditionsApplyNote } from "../../lib/warranty";
+
 // <name>-720/-1280.webp are pre-generated next to each <name>.webp photo.
 export const bandSrcSet = (src: string) =>
 	`${src.replace(".webp", "-720.webp")} 720w, ${src.replace(".webp", "-1280.webp")} 1280w, ${src} 2000w`;
@@ -146,7 +148,7 @@ export const processSteps = [
 		title: "Brief and BOQ",
 		description:
 			"Send drawings, renders or a BOQ. We review scope, materials and site conditions, and quote per BOQ and project. There is no fixed minimum order.",
-		deliverable: "Result: a written scope and itemised quotation.",
+		deliverable: "Result: A written scope and itemised quotation.",
 		label: "Space plan",
 		alt: "Illustrative architectural floor plan with door swings, furniture layouts, and dimension lines",
 		nav: "1 / Brief",
@@ -155,7 +157,7 @@ export const processSteps = [
 		title: "Mock-up and approval",
 		description:
 			"For larger projects, we build a mock-up room so you can check materials, finishes and joinery before mass production. Mock-up lead time is 3 weeks.",
-		deliverable: "Result: an approved mock-up and signed-off samples.",
+		deliverable: "Result: An approved mock-up and signed-off samples.",
 		label: "Material palette",
 		alt: "Illustrative finish study with linear timber grain, diagonal stone hatching, and a marigold sample",
 		nav: "2 / Mock-up",
@@ -165,7 +167,7 @@ export const processSteps = [
 		description:
 			"Approved details guide cutting, assembly and finishing in our factory. Mass production lead time is 8 weeks.",
 		deliverable:
-			"Result: finished furniture and panelling, ready for dispatch.",
+			"Result: Finished furniture and panelling, ready for dispatch.",
 		label: "Component assembly",
 		alt: "Illustrative furniture elevation showing a tabletop, two legs, and a rail assembling into a table",
 		nav: "3 / Make",
@@ -175,7 +177,8 @@ export const processSteps = [
 		description:
 			"We deliver across India and install on site, planned around your location, site access and schedule.",
 		deliverable:
-			"Result: installed furniture and a 5-year manufacturing warranty.",
+			"Result: Installed furniture and a 5-year manufacturing warranty*.",
+		note: conditionsApplyNote,
 		label: "Completed space",
 		alt: "Illustrative furnished floor plan with seating, a rug, fitted furniture, and a final inspection mark",
 		nav: "4 / Install",

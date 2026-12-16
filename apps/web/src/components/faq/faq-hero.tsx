@@ -1,3 +1,5 @@
+import { conditionsApplyNote } from "../../lib/warranty";
+
 export function FaqHero() {
 	return (
 		<section
@@ -18,7 +20,9 @@ export function FaqHero() {
 						furniture and interiors.
 					</p>
 					<p className="mt-[1.15rem] max-w-[52ch] border-border border-t pt-[0.9rem] text-[0.8125rem] text-muted-foreground leading-[1.55]">
-						Quotations are valid for 20 days. Manufacturing warranty is 5 years.
+						Quotations are valid for 20 days. Manufacturing warranty is 5
+						years*.
+						<span className="mt-[0.25rem] block">{conditionsApplyNote}</span>
 					</p>
 				</div>
 			</div>

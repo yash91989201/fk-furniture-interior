@@ -45,12 +45,12 @@ export function Hero() {
 				<h1 id="fk-hero-title">
 					<span>Premium Furniture Manufacturing</span>{" "}
 					<em>
-						<span>&amp; Interior Design Solutions in Delhi NCR</span>
+						<span>&amp; Interior Design Solutions Pan India</span>
 					</em>
 				</h1>
 				<p className="home-hero-lede">
-					FK Furniture &amp; Interior is a furniture manufacturer in Delhi NCR,
-					offering custom furniture, interior design and turnkey interior
+					FK Furniture &amp; Interior is a furniture manufacturer based in Delhi
+					NCR, offering custom furniture, interior design and turnkey interior
 					solutions for hotels, resorts, homes and commercial spaces. Made in
 					our own factory and installed across India.
 				</p>

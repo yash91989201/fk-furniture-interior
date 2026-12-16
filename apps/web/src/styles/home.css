@@ -804,6 +804,14 @@
 	border-top: 1px solid var(--primary);
 }
 
+.home-story-copy p.home-conditions {
+	margin: 0.35rem 0 0;
+	font-size: var(--proc-meta);
+	font-weight: 450;
+	line-height: 1.4;
+	color: var(--muted-foreground);
+}
+
 .home-story-nav {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));

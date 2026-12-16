@@ -59,6 +59,11 @@ export function FaqQuestions() {
 										<p className="m-0 max-w-[34rem] text-pretty text-[clamp(1rem,0.95rem+0.2vw,1.0625rem)] text-foreground leading-[1.7]">
 											{question.answer}
 										</p>
+										{question.note ? (
+											<p className="m-0 mt-[0.4rem] max-w-[34rem] text-[0.8125rem] text-muted-foreground leading-[1.55]">
+												{question.note}
+											</p>
+										) : null}
 									</div>
 								</details>
 							))}

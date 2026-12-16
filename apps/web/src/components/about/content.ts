@@ -1,3 +1,5 @@
+import { conditionsApplyNote } from "../../lib/warranty";
+
 // Filenames are the supplied assets; alts describe what each photograph shows.
 export const photos = {
 	foyer: {
@@ -90,8 +92,9 @@ export const checks = [
 		term: "Fire-retardant options",
 	},
 	{
-		text: "Manufacturing warranty of 5 years.",
+		text: "Manufacturing warranty of 5 years*.",
 		term: "Five-year warranty",
+		note: conditionsApplyNote,
 	},
 ] as const;
 

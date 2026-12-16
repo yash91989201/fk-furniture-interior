@@ -1,6 +1,9 @@
+import { conditionsApplyNote } from "../../lib/warranty";
+
 export interface FaqQuestion {
 	answer: string;
 	id: string;
+	note?: string;
 	question: string;
 }
 
@@ -93,7 +96,8 @@ export const faqGroups: FaqGroup[] = [
 			{
 				id: "fk-faq-warranty",
 				question: "What warranty applies to a commercial order?",
-				answer: "Our manufacturing warranty is 5 years.",
+				answer: "Our manufacturing warranty is 5 years*.",
+				note: conditionsApplyNote,
 			},
 		],
 	},

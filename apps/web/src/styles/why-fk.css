@@ -98,6 +98,13 @@
 	text-wrap: pretty;
 }
 
+.why-fk-note {
+	display: block;
+	margin-top: 0.35rem;
+	font-size: 0.8125rem;
+	line-height: 1.45;
+}
+
 @media (max-width: 63.99rem) {
 	.why-fk-section {
 		grid-template-columns: minmax(0, 1fr);

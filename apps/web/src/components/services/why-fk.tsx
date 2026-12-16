@@ -27,7 +27,12 @@ export function WhyFk() {
 				{distinctions.map((distinction) => (
 					<div className="why-fk-row" key={distinction.term}>
 						<dt className="why-fk-term">{distinction.term}</dt>
-						<dd className="why-fk-text">{distinction.text}</dd>
+						<dd className="why-fk-text">
+							{distinction.text}
+							{"note" in distinction ? (
+								<span className="why-fk-note">{distinction.note}</span>
+							) : null}
+						</dd>
 					</div>
 				))}
 			</dl>
