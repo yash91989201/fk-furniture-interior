@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { categoryLabel, type Project } from "@/components/projects/content";
+import { ProjectPicture } from "@/components/projects/project-picture";
 
 export function ProjectHeader({ project }: { project: Project }) {
 	return (
@@ -43,16 +44,11 @@ export function ProjectHeader({ project }: { project: Project }) {
 			</div>
 			<figure className="m-0 mt-[clamp(2rem,4vw,3.5rem)]">
 				<div className="overflow-hidden bg-muted">
-					<img
-						alt={project.image.alt}
+					<ProjectPicture
 						className="block aspect-[16/9] w-full object-cover object-center"
-						decoding="async"
-						fetchPriority="high"
-						height={project.image.height}
+						image={project.image}
+						priority
 						sizes="(max-width: 63.99rem) 94vw, 92vw"
-						src={project.image.src}
-						srcSet={project.image.srcSet}
-						width={project.image.width}
 					/>
 				</div>
 				{project.image.caption ? (

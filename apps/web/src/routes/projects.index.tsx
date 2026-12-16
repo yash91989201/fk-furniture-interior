@@ -15,7 +15,7 @@ export const Route = createFileRoute("/projects/")({
 		pageHead({
 			title: "Furniture & Interior Projects | FK Furniture",
 			description:
-				"Explore FK Furniture & Interior’s work at Resort De Coracao in Rishikesh, including the lobby, guest rooms, dining spaces and custom furniture.",
+				"Explore FK Furniture & Interior project records across hotels, airport lounges and dining, including Resort De Coracao in Rishikesh and Hotel Omega in Gurgaon.",
 			path: "/projects/",
 		}),
 });

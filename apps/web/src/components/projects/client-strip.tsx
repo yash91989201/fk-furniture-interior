@@ -63,7 +63,7 @@ export function ClientStrip() {
 													to="/projects/$slug/"
 												>
 													{project.name === client
-														? (project.location ?? "View project")
+														? (project.location ?? project.name)
 														: project.name}
 												</Link>
 											</li>

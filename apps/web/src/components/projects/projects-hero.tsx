@@ -2,6 +2,7 @@ import { buttonVariants } from "@fk-furniture-interior/ui/components/button";
 import { ArrowDown } from "lucide-react";
 import { projectsBody, projectsLabel, projectsLead } from "./content";
 import { projectImages } from "./project-images";
+import { ProjectPicture } from "./project-picture";
 
 export function ProjectsHero() {
 	const image = projectImages.lobbyLounge;
@@ -26,9 +27,9 @@ export function ProjectsHero() {
 						Hospitality interiors, made in our own factory.
 					</p>
 					<p className={`${projectsBody} mt-[1.1rem] max-w-[46ch]`}>
-						Our featured project is Resort De Coracao in Tapovan, Rishikesh:
-						lobby and reception, guest rooms, dining, furniture, lighting and
-						finishes, made through design, manufacture and installation.
+						Project records for a Rishikesh resort, a Gurgaon hotel, airport
+						lounges and dining spaces. Each page shows the confirmed photographs
+						and details for that site.
 					</p>
 					<div className="mt-[clamp(1.75rem,3vw,2.5rem)]">
 						<a
@@ -42,16 +43,11 @@ export function ProjectsHero() {
 				</div>
 				<figure className="group m-0 min-w-0 lg:order-1">
 					<div className="overflow-hidden bg-muted lg:h-[min(68svh,40rem)]">
-						<img
-							alt={image.alt}
+						<ProjectPicture
 							className="block aspect-[4/5] w-full object-cover object-center transition-transform duration-[0.8s] ease-[var(--home-ease)] group-hover:scale-[1.02] motion-reduce:transition-none lg:aspect-auto lg:h-full"
-							decoding="async"
-							fetchPriority="high"
-							height={image.height}
+							image={image}
+							priority
 							sizes="(max-width: 63.99rem) 94vw, 55vw"
-							src={image.src}
-							srcSet={image.srcSet}
-							width={image.width}
 						/>
 					</div>
 					<figcaption className="pt-[0.6rem] text-[0.75rem] text-muted-foreground leading-[1.45]">

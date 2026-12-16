@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import "@/styles/project-list.css";
 
 import { categoryLabel, projects } from "./content";
+import { ProjectPicture } from "./project-picture";
 
 export function ProjectGrid() {
 	return (
@@ -13,7 +14,7 @@ export function ProjectGrid() {
 			id="project-list"
 		>
 			<h2 className="project-list-title" id="project-list-title">
-				Featured project
+				All projects
 			</h2>
 			<ul className="project-list">
 				{projects.map((project) => (
@@ -30,10 +31,12 @@ export function ProjectGrid() {
 										<dt>Type</dt>
 										<dd>{categoryLabel(project.category)}</dd>
 									</div>
-									<div>
-										<dt>Location</dt>
-										<dd>{project.location}</dd>
-									</div>
+									{project.location ? (
+										<div>
+											<dt>Location</dt>
+											<dd>{project.location}</dd>
+										</div>
+									) : null}
 								</dl>
 								<span className="project-list-summary">{project.summary}</span>
 								<span className="project-list-cta">
@@ -42,16 +45,9 @@ export function ProjectGrid() {
 								</span>
 							</div>
 							<div className="project-list-media">
-								<img
-									alt={project.image.alt}
-									decoding="async"
-									fetchPriority="low"
-									height={project.image.height}
-									loading="lazy"
+								<ProjectPicture
+									image={project.image}
 									sizes="(max-width: 63.99rem) 100vw, 58vw"
-									src={project.image.src}
-									srcSet={project.image.srcSet}
-									width={project.image.width}
 								/>
 							</div>
 						</Link>

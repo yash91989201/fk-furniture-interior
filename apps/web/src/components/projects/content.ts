@@ -1,9 +1,16 @@
 import { type ProjectImage, projectImages } from "./project-images";
+import {
+	type ProjectPhotographySlug,
+	type ProjectPhotoScene,
+	projectPhotography,
+} from "./project-photography";
 
-// Only Resort De Coracao has a verified project record. The other client names
-// come from the company profile and are listed as clients, not as case studies.
+// Each record links to its own prepared photographs; client names without
+// documented projects stay in the client list only.
 export const projectCategories = [
 	{ id: "resorts-hotels", label: "Luxury Resorts & Hotels" },
+	{ id: "airport-lounges", label: "Airport Lounges" },
+	{ id: "dining", label: "Restaurants & Dining" },
 ] as const;
 
 export type ProjectCategory = (typeof projectCategories)[number];
@@ -38,6 +45,21 @@ export interface Project {
 export function categoryLabel(category: ProjectSector): string {
 	const match = projectCategories.find((item) => item.id === category);
 	return match?.label ?? category;
+}
+
+function projectPhotos(slug: ProjectPhotographySlug): {
+	gallery: readonly ProjectPhotoScene[];
+	image: ProjectPhotoScene;
+} {
+	const scenes = projectPhotography.filter((scene) => scene.project === slug);
+	const image = scenes.find((scene) => scene.role === "cover");
+	if (!image) {
+		throw new Error(`Missing cover photograph for ${slug}.`);
+	}
+	return {
+		gallery: scenes.filter((scene) => scene.role === "supporting"),
+		image,
+	};
 }
 
 export const projects: readonly Project[] = [
@@ -96,6 +118,138 @@ export const projects: readonly Project[] = [
 			projectImages.exterior,
 		],
 	},
+	{
+		...projectPhotos("hotel-omega-sector-45-gurgaon"),
+		category: "resorts-hotels",
+		slug: "hotel-omega-sector-45-gurgaon",
+		name: "Hotel Omega, Sector 45 Gurgaon",
+		location: "Sector 45, Gurgaon",
+		summary:
+			"Guest rooms in Sector 45, Gurgaon with beds, headboards, TV walls, timber wardrobes, minibar consoles and window seating.",
+		intro:
+			"Hotel Omega is a guest-room project in Sector 45, Gurgaon. The pictured rooms pair upholstered headboards and timber wardrobes with marble-topped consoles and soft window seating.",
+		overview:
+			"Photographs show a guest room with a double bed, wall-mounted television, desk, upholstered bench and curtained window. Other views show window seating with an upholstered sofa, armchair and coffee table, a television wall above a marble-topped console beside an open timber wardrobe, and an entry corridor with wardrobe shelving, a mirror, marble counter and minibar fridge.",
+		facts: [
+			{ label: "Location", value: "Sector 45, Gurgaon" },
+			{ label: "Project type", value: "Hotel guest rooms" },
+		],
+		scope: [
+			{
+				title: "Guest rooms",
+				items: ["Guest room furniture sets", "Study desks", "Minibar consoles"],
+			},
+		],
+	},
+	{
+		...projectPhotos("visakhapatnam-airport-lounge"),
+		category: "airport-lounges",
+		slug: "visakhapatnam-airport-lounge",
+		name: "Visakhapatnam Airport Lounge",
+		location: "Visakhapatnam",
+		summary:
+			"Visakhapatnam airport waiting lounge with channel-tufted banquette seating, a communal table in arched timber niches and a buffet counter.",
+		intro:
+			"A passenger waiting lounge in Visakhapatnam with banquette seating, communal tables and a buffet counter. Warm timber screens and backlit arched niches shape the seating areas.",
+		overview:
+			"Photographs show a long mustard channel-tufted banquette with white square tables and brown-mauve chairs beside a carved timber screen. A communal table with power outlets sits within backlit arched timber wall niches, and a buffet counter with food warmers and open crockery shelves runs along timber wall cabinetry.",
+		facts: [
+			{ label: "Location", value: "Visakhapatnam" },
+			{ label: "Project type", value: "Airport lounge" },
+		],
+		scope: [],
+	},
+	{
+		...projectPhotos("ranchi-airport-lounge"),
+		category: "airport-lounges",
+		slug: "ranchi-airport-lounge",
+		name: "Ranchi Airport Lounge",
+		location: "Ranchi",
+		summary:
+			"Ranchi airport lounge with a buffet counter, white tables, orange upholstered chairs and timber slat screens.",
+		intro:
+			"A Ranchi airport lounge, photographed at its buffet and dining counter and at the entrance. Orange upholstered chairs and white tables sit beside timber slat screens.",
+		overview:
+			"Photographs show a dining area with a buffet counter, white tables and orange upholstered chairs beside timber slat screens. The entrance has an illuminated lounge sign, a timber slatted fascia and a balloon arch.",
+		facts: [
+			{ label: "Location", value: "Ranchi" },
+			{ label: "Project type", value: "Airport lounge" },
+		],
+		scope: [],
+	},
+	{
+		...projectPhotos("amritsar-airport-lounge"),
+		category: "airport-lounges",
+		slug: "amritsar-airport-lounge",
+		name: "Amritsar Airport Lounge",
+		location: "Amritsar",
+		summary:
+			"Amritsar airport lounge with rows of armchairs facing a television, a reception counter and a timber-cabinet buffet.",
+		intro:
+			"An airport waiting lounge in Amritsar with rows of grey upholstered armchairs facing a wall-mounted television. The photographs also cover the reception counter, buffet and a smaller seating nook.",
+		overview:
+			"Photographs show rows of grey upholstered armchairs with side tables beneath warm LED lighting. The reception has a white counter below an illuminated lounge sign against magenta patterned wallpaper, and a buffet counter holds food warmers, glass jars and open snack shelves in timber cabinetry.",
+		facts: [
+			{ label: "Location", value: "Amritsar" },
+			{ label: "Project type", value: "Airport lounge" },
+		],
+		scope: [],
+	},
+	{
+		...projectPhotos("amritsar-rail-coach-restaurant"),
+		category: "dining",
+		slug: "amritsar-rail-coach-restaurant",
+		name: "Amritsar Rail Coach Restaurant",
+		location: "Amritsar Railway Station",
+		summary:
+			"Rail coach restaurant at Amritsar railway station with patterned tile floors, decorated wall panels and dining tables along a central aisle.",
+		intro:
+			"A rail coach restaurant at Amritsar railway station. Photographs show patterned tile flooring, decorated wall panels and dining tables along a central aisle.",
+		overview:
+			"Photographs show a rail coach fitted out as a dining carriage, with patterned tile flooring, decorated wall panels and patterned tables. A portrait view looks down the central aisle between the tables.",
+		facts: [
+			{ label: "Location", value: "Amritsar Railway Station" },
+			{ label: "Project type", value: "Rail coach restaurant" },
+		],
+		scope: [],
+	},
+	{
+		...projectPhotos("nagpur-airport-lounge"),
+		category: "airport-lounges",
+		slug: "nagpur-airport-lounge",
+		name: "Nagpur Airport Lounge",
+		location: "Nagpur",
+		summary:
+			"Nagpur airport lounge with cream armchair seating, a timber-panelled corner and counter stools beside a glass partition.",
+		intro:
+			"A Nagpur airport lounge with cream armchair rows, timber side tables and counter seating beside a glass partition. The photographs show the fitted seating and joinery across the lounge.",
+		overview:
+			"Photographs show cream armchairs set against a blue feature wall, a corner seating group with dark timber side tables and a timber-panelled wall, and counter seating with tall stools beside a glass partition.",
+		facts: [
+			{ label: "Location", value: "Nagpur" },
+			{ label: "Project type", value: "Airport lounge" },
+		],
+		scope: [],
+	},
+	{
+		...projectPhotos("andhra-house"),
+		category: "dining",
+		slug: "andhra-house",
+		name: "Andhra House",
+		summary:
+			"Andhra House dining hall with green upholstered banquettes, cane chairs, white tables and timber wall panelling.",
+		intro:
+			"Andhra House is a dining project photographed across its dining hall, booth corners and banquette walls. Its interiors pair green upholstered banquettes and cane chairs with white tables, timber panelling and a patterned tile floor.",
+		overview:
+			"Photographs show a restaurant dining hall laid out with white tables, cane chairs and long green upholstered banquettes. Timber-panelled walls carry sconces, and a patterned tile floor runs through the hall and aisle views. A rear wall lettered ANDHRA HOUSE identifies the space in the signed-wall scene.",
+		facts: [],
+		scope: [
+			{
+				title: "Dining hall",
+				items: ["Dining tables", "Dining seating"],
+			},
+		],
+	},
 ];
 
 export function getProject(slug: string): Project | undefined {
@@ -119,6 +273,8 @@ export const projectClients = [
 // Only confirmed client-to-project relationships belong here.
 export const clientProjectSlugs: Readonly<Record<string, readonly string[]>> = {
 	"Resort De Coracao": ["resort-de-coracao"],
+	"Hotel Omega": ["hotel-omega-sector-45-gurgaon"],
+	"Andhra House": ["andhra-house"],
 };
 
 export type ClientProject = Pick<Project, "location" | "name" | "slug">;

@@ -2,6 +2,7 @@ import { bandSrcSet } from "@/components/home/content";
 
 export interface ProjectImage {
 	alt: string;
+	avifSrcSet?: string;
 	caption?: string;
 	height: number;
 	src: string;

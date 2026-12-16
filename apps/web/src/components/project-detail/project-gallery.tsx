@@ -4,6 +4,7 @@ import {
 	projectsSection,
 	projectsTitle,
 } from "@/components/projects/content";
+import { ProjectPicture } from "@/components/projects/project-picture";
 
 export function ProjectGallery({ project }: { project: Project }) {
 	return (
@@ -19,12 +20,11 @@ export function ProjectGallery({ project }: { project: Project }) {
 						className={`${projectsTitle} mt-[0.9rem]`}
 						id="project-gallery-title"
 					>
-						Resort De Coracao in photographs.
+						{project.name} in photographs.
 					</h2>
 				</div>
 				<p className="m-0 max-w-[34ch] text-[0.8125rem] text-muted-foreground leading-[1.55] sm:text-right">
-					Photographs from the company profile: guest room, reception lounge,
-					dining and exterior.
+					Photographs of the selected site.
 				</p>
 			</div>
 			<div className="grid grid-cols-1 gap-4 pt-[clamp(2rem,4vw,3rem)] sm:grid-cols-2">
@@ -34,23 +34,16 @@ export function ProjectGallery({ project }: { project: Project }) {
 						key={`${image.src}-${image.caption ?? ""}`}
 					>
 						<div className="overflow-hidden bg-muted">
-							<img
-								alt={image.alt}
+							<ProjectPicture
 								className={`block w-full object-cover object-center ${
 									index === 0 ? "aspect-[16/9]" : "aspect-[4/3]"
 								}`}
-								decoding="async"
-								fetchPriority="low"
-								height={image.height}
-								loading="lazy"
+								image={image}
 								sizes={
 									index === 0
 										? "(max-width: 63.99rem) 100vw, 92vw"
 										: "(max-width: 47.99rem) 100vw, 46vw"
 								}
-								src={image.src}
-								srcSet={image.srcSet}
-								width={image.width}
 							/>
 						</div>
 						{image.caption ? (

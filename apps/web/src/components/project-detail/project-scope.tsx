@@ -7,6 +7,10 @@ import {
 } from "@/components/projects/content";
 
 export function ProjectScope({ project }: { project: Project }) {
+	if (project.scope.length === 0) {
+		return null;
+	}
+
 	return (
 		<section
 			aria-labelledby="project-scope-title"
