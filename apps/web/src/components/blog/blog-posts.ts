@@ -3,6 +3,8 @@ import type { BlogImage } from "./blog-photo";
 import { furnitureManufacturer } from "./furniture-manufacturer";
 import { homeInteriorDesigners } from "./home-interior-designers";
 import { interiorDesigner } from "./interior-designer";
+import { luxuryFurnitureManufacturer } from "./luxury-furniture-manufacturer";
+import { residentialInteriorDesigner } from "./residential-interior-designer";
 
 interface BlogSection {
 	id: string;
@@ -27,6 +29,8 @@ export interface BlogPost {
 }
 
 export const blogPosts: readonly BlogPost[] = [
+	residentialInteriorDesigner,
+	luxuryFurnitureManufacturer,
 	interiorDesigner,
 	bestInteriorDesignerCompany,
 	homeInteriorDesigners,

@@ -11,7 +11,7 @@ export const bestInteriorDesignerCompany = {
 		"A practical guide to evaluating interior design firms in Delhi NCR, covering residential and office scope, custom furniture, budgets, materials and installation.",
 	excerpt:
 		"How to compare interior design companies in Delhi NCR: what each scope should include, how to read proposals and BOQs, and what to check before work starts.",
-	relatedSlug: "home-interior-designers-delhi-ncr",
+	relatedSlug: "residential-interior-designer-india",
 	image: {
 		...projectImages.lobbyLounge,
 		caption: "Lobby and reception at Resort De Coracao, Tapovan, Rishikesh",

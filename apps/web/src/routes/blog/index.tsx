@@ -10,13 +10,14 @@ import { siteUrl } from "@/lib/site-urls";
 const blogPath = "/blog/";
 const blogTitle = "Furniture & Interior Design Blog";
 const blogDescription =
-	"Read Delhi NCR guides on choosing an interior designer, planning home and commercial interiors, and sourcing custom furniture for homes, offices and hotels.";
+	"Plan residential interiors and compare luxury furniture options across India. Learn how to choose interior designers and furniture manufacturers in Delhi NCR.";
 
 export const Route = createFileRoute("/blog/")({
 	component: BlogComponent,
 	head: () => ({
 		...pageHead({
-			title: "Interior Design & Furniture Blog | FK Furniture Delhi NCR",
+			title: "Furniture & Interior Design Blog India | FK Furniture & Interior",
+			image: blogPosts[0]?.image,
 			description: blogDescription,
 			path: blogPath,
 		}),
@@ -24,10 +25,12 @@ export const Route = createFileRoute("/blog/")({
 			jsonLd({
 				"@type": "CollectionPage",
 				name: blogTitle,
+				inLanguage: "en-IN",
 				url: siteUrl(blogPath),
 				description: blogDescription,
 				mainEntity: {
 					"@type": "ItemList",
+					numberOfItems: blogPosts.length,
 					itemListElement: blogPosts.map((post, index) => ({
 						"@type": "ListItem",
 						position: index + 1,

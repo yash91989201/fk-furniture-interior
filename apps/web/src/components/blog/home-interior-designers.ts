@@ -10,7 +10,7 @@ export const homeInteriorDesigners = {
 		"A room-by-room guide to planning a Delhi NCR home, covering living rooms, bedrooms, modular kitchens, wardrobes, lighting, materials and whole-home coherence.",
 	excerpt:
 		"A practical look at how layout, joinery, light and finishes work together across each room of a Delhi NCR home.",
-	relatedSlug: "furniture-manufacturer-in-delhi-ncr",
+	relatedSlug: "luxury-furniture-manufacturer-india",
 	image: {
 		alt: "Hotel guest room with a fitted wardrobe, tea station and bed",
 		caption:

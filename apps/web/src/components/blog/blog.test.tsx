@@ -19,6 +19,8 @@ import { blogPosts, getBlogPost } from "./blog-posts";
 
 const publicDir = join(import.meta.dir, "../../../public");
 const expectedPaths = [
+	"/blog/residential-interior-designer-india/",
+	"/blog/luxury-furniture-manufacturer-india/",
 	"/blog/interior-designer-delhi-ncr/",
 	"/blog/best-interior-designer-company-delhi-ncr/",
 	"/blog/home-interior-designers-delhi-ncr/",
@@ -81,7 +83,7 @@ beforeAll(async () => {
 });
 
 describe("blog registry and navigation", () => {
-	it("keeps both existing paths and publishes only the two requested new slugs", () => {
+	it("registers every expected blog path with a unique slug", () => {
 		const slugs = blogPosts.map((post) => post.slug);
 		expect(new Set(slugs).size).toBe(slugs.length);
 		expect(blogPosts.map((post) => post.path).sort()).toEqual(
@@ -89,10 +91,13 @@ describe("blog registry and navigation", () => {
 		);
 	});
 
-	it("resolves every related post and keeps all four reachable from the index", async () => {
+	it("resolves every related post and keeps all posts reachable from the index", async () => {
 		for (const post of blogPosts) {
 			expect(post.relatedSlug).not.toBe(post.slug);
 			expect(getBlogPost(post.relatedSlug)).toBeDefined();
+			expect(blogPosts.some((other) => other.relatedSlug === post.slug)).toBe(
+				true
+			);
 		}
 
 		const doc = await page("/blog/");
@@ -142,7 +147,7 @@ describe("blog registry and navigation", () => {
 });
 
 describe("blog article metadata and markup", () => {
-	it("gives the four articles unique titles, descriptions and excerpts", () => {
+	it("gives all articles unique titles, descriptions and excerpts", () => {
 		for (const key of ["title", "seoTitle", "description", "excerpt"]) {
 			const values = blogPosts.map((post) => post[key]);
 			expect(new Set(values).size).toBe(values.length);
@@ -168,6 +173,10 @@ describe("blog article metadata and markup", () => {
 				`${siteOrigin}${post.image.src}`
 			);
 			expect(metaContent(doc, "og:image:alt")).toBe(post.image.alt);
+			expect(metaContent(doc, "og:image:width")).toBe(String(post.image.width));
+			expect(metaContent(doc, "og:image:height")).toBe(
+				String(post.image.height)
+			);
 			expect(metaContent(doc, "twitter:card")).toBe("summary_large_image");
 			expect(metaContent(doc, "twitter:image")).toBe(
 				`${siteOrigin}${post.image.src}`
@@ -256,7 +265,9 @@ describe("blog JSON-LD", () => {
 			expect(posting?.headline).toBe(h1);
 			expect(posting?.description).toBe(metaContent(doc, "description"));
 			expect(posting?.url).toBe(canonical);
+			expect(posting?.isPartOf).toMatchObject({ url: `${siteOrigin}/blog/` });
 			expect(posting?.image).toMatchObject({
+				caption: post.image.caption,
 				"@type": "ImageObject",
 				url: `${siteOrigin}${post.image.src}`,
 				width: post.image.width,
@@ -305,6 +316,13 @@ describe("blog JSON-LD", () => {
 			(block) => block["@type"] === "CollectionPage"
 		);
 		expect(collection).toBeDefined();
+		expect(metaContent(doc, "description")).toContain("India");
+		expect(metaContent(doc, "og:image")).toBe(
+			`${siteOrigin}${blogPosts[0]?.image.src}`
+		);
+		expect(collection?.mainEntity).toMatchObject({
+			numberOfItems: blogPosts.length,
+		});
 		expect(collection?.url).toBe(`${siteOrigin}/blog/`);
 
 		const mainEntity = collection?.mainEntity;

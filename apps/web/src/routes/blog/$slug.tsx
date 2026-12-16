@@ -42,11 +42,14 @@ export const Route = createFileRoute("/blog/$slug")({
 			scripts: [
 				jsonLd({
 					"@type": "BlogPosting",
+					inLanguage: "en-IN",
+					isPartOf: { "@type": "CollectionPage", url: siteUrl("/blog/") },
 					headline: `${post.title} – ${post.subtitle}`,
 					description: post.description,
 					url,
 					image: {
 						"@type": "ImageObject",
+						caption: post.image.caption,
 						url: siteUrl(post.image.src),
 						width: post.image.width,
 						height: post.image.height,

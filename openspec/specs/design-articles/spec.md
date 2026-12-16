@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Help Delhi NCR readers choose a design firm or plan residential interiors through distinct, discoverable articles.
+Help readers in India plan residential interiors, choose a design firm and evaluate custom furniture manufacturers.
 
 ## Requirements
 
@@ -21,12 +21,19 @@ The blog SHALL publish the two requested guides alongside the existing designer 
 - **WHEN** the existing /blog/interior-designer-delhi-ncr/ is visited
 - **THEN** it remains canonical for the general topic with no duplicate root-level article or printed SEO instructions
 
+### Requirement: India-wide guides
+The blog SHALL publish the residential interior design and luxury furniture manufacturing guides alongside the Delhi NCR articles.
+
+#### Scenario: India-wide article previews
+- **WHEN** a reader visits /blog/residential-interior-designer-india/ or /blog/luxury-furniture-manufacturer-india/
+- **THEN** the article uses the supplied SEO title and description, identifies the pictured project and links to a related guide
+
 ### Requirement: Article discovery
 Each article SHALL have crawlable index and related links, a distinct title, description, H1, logical section headings and an absolute self-canonical.
 
 #### Scenario: Static publication
 - **WHEN** a crawler reads /blog/ and the built site without scripts
-- **THEN** all four articles are linked, present once in the collection and XML sitemap and resolve directly at their trailing-slash URLs
+- **THEN** all published articles are linked, present once in the collection and XML sitemap and resolve directly at their trailing-slash URLs
 
 #### Scenario: Reader journey
 - **WHEN** a reader finishes either guide
