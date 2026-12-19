@@ -1,9 +1,11 @@
+import { bespokeFurnitureDesign } from "./bespoke-furniture-design";
 import { bestInteriorDesignerCompany } from "./best-interior-designer-company";
 import type { BlogImage } from "./blog-photo";
 import { furnitureManufacturer } from "./furniture-manufacturer";
 import { homeInteriorDesigners } from "./home-interior-designers";
 import { interiorDesigner } from "./interior-designer";
 import { luxuryFurnitureManufacturer } from "./luxury-furniture-manufacturer";
+import { modularFurnitureManufacturer } from "./modular-furniture-manufacturer";
 import { residentialInteriorDesigner } from "./residential-interior-designer";
 
 interface BlogSection {
@@ -29,6 +31,8 @@ export interface BlogPost {
 }
 
 export const blogPosts: readonly BlogPost[] = [
+	bespokeFurnitureDesign,
+	modularFurnitureManufacturer,
 	residentialInteriorDesigner,
 	luxuryFurnitureManufacturer,
 	interiorDesigner,

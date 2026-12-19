@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 
 import { bandSrcSet } from "@/components/home/content";
@@ -73,6 +74,15 @@ export function ServiceOfferings() {
 										<li key={scope}>{scope}</li>
 									))}
 								</ul>
+								{offering.guide ? (
+									<Link
+										className="mt-4 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-primary"
+										params={{ slug: offering.guide.slug }}
+										to="/blog/$slug/"
+									>
+										Read the guide: {offering.guide.title}
+									</Link>
+								) : null}
 							</div>
 						</div>
 					</details>

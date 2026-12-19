@@ -1,3 +1,7 @@
+import { bespokeFurnitureDesign } from "@/components/blog/bespoke-furniture-design";
+import type { BlogPost } from "@/components/blog/blog-posts";
+import { modularFurnitureManufacturer } from "@/components/blog/modular-furniture-manufacturer";
+
 import { conditionsApplyNote } from "../../lib/warranty";
 
 // Supplied project photographs; alts describe what the frame shows.
@@ -21,6 +25,7 @@ export const photos = {
 
 export interface ServiceOffering {
 	anchor: string;
+	guide?: Pick<BlogPost, "slug" | "title">;
 	image?: { alt: string; caption: string; src: string };
 	lead: string;
 	note?: { text: string; title: string };
@@ -47,6 +52,7 @@ export const offerings: readonly ServiceOffering[] = [
 			"Loose furniture and centre tables",
 		],
 		image: photos.guestRoom,
+		guide: bespokeFurnitureDesign,
 	},
 	{
 		anchor: "architectural-woodwork",
@@ -82,6 +88,7 @@ export const offerings: readonly ServiceOffering[] = [
 			"Bedside and corridor storage",
 		],
 		image: photos.fitted,
+		guide: modularFurnitureManufacturer,
 	},
 	{
 		anchor: "contract-manufacturing",

@@ -19,6 +19,8 @@ import { blogPosts, getBlogPost } from "./blog-posts";
 
 const publicDir = join(import.meta.dir, "../../../public");
 const expectedPaths = [
+	"/blog/bespoke-furniture-design-india/",
+	"/blog/modular-furniture-manufacturer-india/",
 	"/blog/residential-interior-designer-india/",
 	"/blog/luxury-furniture-manufacturer-india/",
 	"/blog/interior-designer-delhi-ncr/",
@@ -130,6 +132,20 @@ describe("blog registry and navigation", () => {
 			);
 			expect(normalize(contact?.textContent)).toContain("Discuss your project");
 		}
+	});
+
+	it("links each new guide from the corresponding Services offering", async () => {
+		const doc = await page("/services/");
+		expect(
+			doc.querySelector(
+				'#custom-furniture a[href="/blog/bespoke-furniture-design-india/"]'
+			)
+		).not.toBeNull();
+		expect(
+			doc.querySelector(
+				'#modular-furniture a[href="/blog/modular-furniture-manufacturer-india/"]'
+			)
+		).not.toBeNull();
 	});
 
 	it("throws the not-found fallback for an unknown slug", () => {
