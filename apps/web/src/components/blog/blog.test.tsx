@@ -19,6 +19,8 @@ import { blogPosts, getBlogPost } from "./blog-posts";
 
 const publicDir = join(import.meta.dir, "../../../public");
 const expectedPaths = [
+	"/blog/how-to-choose-an-interior-designer/",
+	"/blog/small-home-interior-design-ideas/",
 	"/blog/bespoke-furniture-design-india/",
 	"/blog/modular-furniture-manufacturer-india/",
 	"/blog/residential-interior-designer-india/",

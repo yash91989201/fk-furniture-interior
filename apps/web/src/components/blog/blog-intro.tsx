@@ -15,8 +15,8 @@ export function BlogIntro() {
 			<p
 				className={`mt-[clamp(1rem,2.5vw,2rem)] max-w-[40ch] ${blogLead} ${blogMutedOnDark}`}
 			>
-				Explore residential design and custom furniture across India, with
-				practical guides to choosing designers and manufacturers in Delhi NCR.
+				See how to make more room in a small home, compare designers’ portfolios
+				and choose custom furniture for your space.
 			</p>
 		</section>
 	);

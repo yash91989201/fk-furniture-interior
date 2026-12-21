@@ -3,10 +3,12 @@ import { bestInteriorDesignerCompany } from "./best-interior-designer-company";
 import type { BlogImage } from "./blog-photo";
 import { furnitureManufacturer } from "./furniture-manufacturer";
 import { homeInteriorDesigners } from "./home-interior-designers";
+import { howToChooseAnInteriorDesigner } from "./how-to-choose-an-interior-designer";
 import { interiorDesigner } from "./interior-designer";
 import { luxuryFurnitureManufacturer } from "./luxury-furniture-manufacturer";
 import { modularFurnitureManufacturer } from "./modular-furniture-manufacturer";
 import { residentialInteriorDesigner } from "./residential-interior-designer";
+import { smallHomeInteriorDesignIdeas } from "./small-home-interior-design-ideas";
 
 interface BlogSection {
 	id: string;
@@ -31,6 +33,8 @@ export interface BlogPost {
 }
 
 export const blogPosts: readonly BlogPost[] = [
+	howToChooseAnInteriorDesigner,
+	smallHomeInteriorDesignIdeas,
 	bespokeFurnitureDesign,
 	modularFurnitureManufacturer,
 	residentialInteriorDesigner,

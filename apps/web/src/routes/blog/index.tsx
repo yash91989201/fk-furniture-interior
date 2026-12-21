@@ -10,7 +10,7 @@ import { siteUrl } from "@/lib/site-urls";
 const blogPath = "/blog/";
 const blogTitle = "Furniture & Interior Design Blog";
 const blogDescription =
-	"Plan residential interiors and compare luxury furniture options across India. Learn how to choose interior designers and furniture manufacturers in Delhi NCR.";
+	"Learn how to choose an interior designer, make a small home feel bigger and compare custom furniture options in Delhi NCR and across India.";
 
 export const Route = createFileRoute("/blog/")({
 	component: BlogComponent,

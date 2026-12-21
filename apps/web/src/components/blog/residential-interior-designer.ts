@@ -19,7 +19,7 @@ export const residentialInteriorDesigner = {
 		"Looking for a residential interior designer in India? FK Furniture & Interior offers thoughtful home interior and customized furniture solutions for modern living.",
 	excerpt:
 		"From a compact apartment to a spacious villa, see how room layouts, lighting and custom furniture can fit the way you live.",
-	relatedSlug: "home-interior-designers-delhi-ncr",
+	relatedSlug: "small-home-interior-design-ideas",
 	image: {
 		alt: bedroom.alt,
 		caption:
